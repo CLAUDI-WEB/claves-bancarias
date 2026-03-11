@@ -1,73 +1,57 @@
-# React + TypeScript + Vite
+# Transportador de Llaves - Guia de instalacion y ejecucion
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 1. Instalar herramientas base
 
-Currently, two official plugins are available:
+- Git
+- Node.js LTS (recomendado Node 20.19 o superior)
+- Npm viene incluido con Node.js
+- Opcional: VS Code
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 2. Configurar acceso a Bitbucket
 
-## React Compiler
+- Si el repo es privado, usa usuario de Bitbucket + App Password.
+- En Windows conviene tener activo Git Credential Manager para que guarde credenciales.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 3. Clonar el repositorio
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone https://claudiocea@bitbucket.org/magnet-cl/transportador-de-llaves.git
+cd transportador-de-llaves
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 4. Instalar dependencias
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm ci
 ```
+
+Si falla por lockfile, usa:
+
+```bash
+npm install
+```
+
+## 5. Levantar en desarrollo
+
+```bash
+npm run dev
+```
+
+Abrir la URL que muestra la terminal (normalmente http://localhost:5173).
+
+## 6. Validar que todo compila
+
+```bash
+npm run build
+npm run preview
+```
+
+## 7. Actualizar cuando haya cambios nuevos
+
+```bash
+git pull --rebase origin main
+npm ci
+npm run dev
+```
+
+Si quieres, te dejo un script de PowerShell para que en el otro PC hagas todo con un solo comando.
