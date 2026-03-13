@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import AdminNavbar from '../components/AdminNavbar'
+import ServiceStatusBadge from '../components/ServiceStatusBadge'
 const CCA = {
-  blue:       '#0057B8',
+  blue:       '#0419d1',
   blueDark:   '#003d8f',
   green:      '#00B050',
   greenDark:  '#007a3d',
@@ -53,6 +54,18 @@ interface CriptogramasPageProps {
 const COMPONENTE_1_LABEL = 'Componente de Transporte 1'
 const COMPONENTE_2_LABEL = 'Componente de Transporte 2'
 
+function generarKcvComponenteMock(componente: string) {
+  const base = componente.trim().toUpperCase()
+  if (!base) return ''
+
+  let hash = 0
+  for (let i = 0; i < base.length; i += 1) {
+    hash = (hash * 33 + base.charCodeAt(i)) >>> 0
+  }
+
+  return hash.toString(16).toUpperCase().padStart(8, '0').slice(0, 6)
+}
+
 function generarKcvCombinadoMock(componente1: string, componente2: string) {
   const base = `${componente1.trim().toUpperCase()}|${componente2.trim().toUpperCase()}`
   let hash = 0
@@ -70,11 +83,11 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
   const [componentes,  setComponentes]  = useState<ComponenteTransporte[]>([])
   const [saved,        setSaved]        = useState(false)
 
-  const [modalComponente1Open, setModalComponente1Open] = useState(false)
+  const [modalComponente1Open, setModalComponente1Open] = useState(false)// lo uso para controlar la apertura del modal 1
   const [modalUsuario, setModalUsuario] = useState('')
   const [modalContrasena, setModalContrasena] = useState('')
   const [modalComponente1, setModalComponente1] = useState('')
-  const [modalComponente2Open, setModalComponente2Open] = useState(false)
+  const [modalComponente2Open, setModalComponente2Open] = useState(false) // lo uso para controlar la apertura del modal 2
   const [modalUsuario2, setModalUsuario2] = useState('')
   const [modalContrasena2, setModalContrasena2] = useState('')
   const [modalComponente2, setModalComponente2] = useState('')
@@ -126,6 +139,7 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
   const guardarComponenteTransporte1 = () => {
     const valorComponente = modalComponente1.trim()
     if (!valorComponente) return
+    const kcv = generarKcvComponenteMock(valorComponente)
 
     setComponentes(prev => {
       const index = prev.findIndex(c => c.label === COMPONENTE_1_LABEL)
@@ -133,7 +147,7 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
         return [...prev, {
           label: COMPONENTE_1_LABEL,
           value: valorComponente,
-          kcv: '',
+          kcv,
           usuario: modalUsuario.trim(),
           contrasena: modalContrasena,
         }]
@@ -143,6 +157,7 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
       next[index] = {
         ...next[index],
         value: valorComponente,
+        kcv,
         usuario: modalUsuario.trim(),
         contrasena: modalContrasena,
       }
@@ -155,6 +170,7 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
   const guardarComponenteTransporte2 = () => {
     const valorComponente = modalComponente2.trim()
     if (!valorComponente) return
+    const kcv = generarKcvComponenteMock(valorComponente)
 
     setComponentes(prev => {
       const index = prev.findIndex(c => c.label === COMPONENTE_2_LABEL)
@@ -162,7 +178,7 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
         return [...prev, {
           label: COMPONENTE_2_LABEL,
           value: valorComponente,
-          kcv: '',
+          kcv,
           usuario: modalUsuario2.trim(),
           contrasena: modalContrasena2,
         }]
@@ -172,6 +188,7 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
       next[index] = {
         ...next[index],
         value: valorComponente,
+        kcv,
         usuario: modalUsuario2.trim(),
         contrasena: modalContrasena2,
       }
@@ -191,11 +208,12 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
       style={{ background: `linear-gradient(160deg, ${CCA.bgMain} 0%, ${CCA.bgMid} 60%, ${CCA.bgEnd} 100%)` }}
     >
       <AdminNavbar onLogout={onLogout} />
+      <ServiceStatusBadge intervaloMs={10_000} />
       <div className="w-full h-1" style={{ background: `linear-gradient(90deg, ${CCA.blue}, ${CCA.green})` }} />
 
       <div className="flex-1 flex items-start justify-center px-6 py-10">
         <div
-          className="w-full max-w-5xl rounded-2xl overflow-hidden"
+          className="relative w-full max-w-[980px] rounded-2xl overflow-hidden"
           style={{
             background: CCA.bgCard,
             border: `1px solid ${CCA.cyanBorder}`,
@@ -203,7 +221,7 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
           }}
         >
           <div
-            className="px-8 py-4 flex items-center gap-3"
+            className="px-6 py-3 flex items-center gap-3"
             style={{ background: `linear-gradient(90deg, ${CCA.blueDark}cc, ${CCA.greenDark}88)` }}
           >
             <div className="w-2 h-2 rounded-full" style={{ background: CCA.cyan, boxShadow: `0 0 8px ${CCA.cyan}` }} />
@@ -228,7 +246,7 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
                   )}
                   {criptogramas.map((c, i) => (
                     <div key={c.id} className="space-y-2.5">
-                      <label className="text-xs mb-1 block" style={{ color: CCA.cyan }}>criptograma {i + 1}</label>
+                      <label className="text-xs mb-1 block" style={{ color: CCA.blue }}>criptograma {i + 1}</label>
                       <input
                         type="text"
                         value={c.nombreLlave}
@@ -247,7 +265,7 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
                           className="flex-1 px-3 py-2 rounded text-sm outline-none"
                           style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
                         />
-                        <button
+                        {/* <button
                           onClick={() => actualizarCriptograma(c.id, { validado: !c.validado })}
                           className="h-8 w-8 rounded text-xs font-bold"
                           style={{
@@ -258,10 +276,10 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
                           }}
                         >
                           ✓
-                        </button>
+                        </button> */}
                       </div>
 
-                      <label className="text-xs mb-1 block" style={{ color: CCA.cyan }}>Etiquetas criptograma {i + 1}</label>
+                      <label className="text-xs mb-1 block" style={{ color: CCA.blue }}>Etiquetas criptograma {i + 1}</label>
                       <input
                         type="text"
                         value={c.nombreBanco}
@@ -309,17 +327,21 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
               <div className="space-y-4">
                 {componentes.map((comp, i) => (
                   <div key={i}>
-                    <label className="text-xs mb-1 block" style={{ color: CCA.cyan }}>{comp.label}</label>
-                    <HexInput
-                      value={comp.value}
-                      onChange={val => setComponentes(p => p.map((c, idx) => idx === i ? { ...c, value: val } : c))}
-                      placeholder="Valor del componente..."
-                      readOnly={componentesBloqueados}
-                    />
-                    <div className="flex items-center gap-2 mt-1.5">
-                      <span className="text-xs" style={{ color: CCA.textMuted }}>KCV:</span>
-                      <input readOnly value={comp.kcv || '—'} className="w-28 px-2 py-1 rounded text-xs outline-none"
-                        style={{ background: CCA.softCyanBg, border: `1px solid ${CCA.softCyanBorder}`, color: CCA.cyan, fontFamily: "'PT Sans', sans-serif" }} />
+                    <label className="text-xs mb-1 block" style={{ color: CCA.blue }}>{comp.label}</label>
+                    <div className="flex items-center gap-2">
+                      <div className="w-1/2 min-w-[260px]">
+                        <HexInput
+                          value={comp.value}
+                          onChange={val => setComponentes(p => p.map((c, idx) => idx === i ? { ...c, value: val, kcv: generarKcvComponenteMock(val) } : c))}
+                          placeholder="Valor del componente..."
+                          readOnly={componentesBloqueados}
+                        />
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <span className="text-xs" style={{ color: CCA.textMuted }}>KCV:</span>
+                        <input readOnly value={comp.kcv || (comp.value ? generarKcvComponenteMock(comp.value) : '—')} className="w-28 px-2 py-1 rounded text-xs outline-none"
+                          style={{ background: CCA.softCyanBg, border: `1px solid ${CCA.softCyanBorder}`, color: CCA.cyan, fontFamily: "'PT Sans', sans-serif" }} />
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -369,7 +391,7 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
             }}
           >
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-base font-semibold" style={{ color: CCA.cyan }}>
+              <h3 className="text-base font-semibold" style={{ color: CCA.blue }}>
                 Ingresar Componente de Transporte 1
               </h3>
               <button
@@ -381,9 +403,9 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
               </button>
             </div>
 
-            <div className="space-y-3">
+            <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-1 block text-xs" style={{ color: CCA.cyan }}>Usuario</label>
+                <label className="mb-1 block text-xs" style={{ color: CCA.blue }}>Usuario</label>
                 <input 
                   type="text"
                   value={modalUsuario}
@@ -395,7 +417,7 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
               </div>
 
               <div>
-                <label className="mb-1 block text-xs" style={{ color: CCA.cyan }}>Contraseña</label>
+                <label className="mb-1 block text-xs" style={{ color: CCA.blue }}>Contraseña</label>
                 <input
                   type="password"
                   value={modalContrasena}
@@ -406,8 +428,8 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
                 />
               </div>
 
-              <div>
-                <label className="mb-1 block text-xs" style={{ color: CCA.cyan }}>Componente 1</label>
+              <div className="col-span-2">
+                <label className="mb-1 block text-xs" style={{ color: CCA.blue }}>Componente 1</label>
                 <input
                   type="text"
                   value={modalComponente1}
@@ -442,7 +464,7 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
             }}
           >
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-base font-semibold" style={{ color: CCA.cyan }}>
+              <h3 className="text-base font-semibold" style={{ color: CCA.blue }}>
                 Ingresar Componente de Transporte 2
               </h3>
               <button
@@ -454,9 +476,9 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
               </button>
             </div>
 
-            <div className="space-y-3">
+            <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-1 block text-xs" style={{ color: CCA.cyan }}>Usuario</label>
+                <label className="mb-1 block text-xs" style={{ color: CCA.blue }}>Usuario</label>
                 <input
                   type="text"
                   value={modalUsuario2}
@@ -468,7 +490,7 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
               </div>
 
               <div>
-                <label className="mb-1 block text-xs" style={{ color: CCA.cyan }}>Contraseña</label>
+                <label className="mb-1 block text-xs" style={{ color: CCA.blue }}>Contraseña</label>
                 <input
                   type="password"
                   value={modalContrasena2}
@@ -479,8 +501,8 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
                 />
               </div>
 
-              <div>
-                <label className="mb-1 block text-xs" style={{ color: CCA.cyan }}>Componente 2</label>
+              <div className="col-span-2">
+                <label className="mb-1 block text-xs" style={{ color: CCA.blue }}>Componente 2</label>
                 <input
                   type="text"
                   value={modalComponente2}
@@ -517,7 +539,7 @@ function HexInput({ value, onChange, placeholder, readOnly = false }: {
   value: string; onChange: (v: string) => void; placeholder?: string; readOnly?: boolean }) {
   return (
     <input type="text" value={value} onChange={e => !readOnly && onChange(e.target.value)} placeholder={placeholder} readOnly={readOnly}
-      className={`w-full px-3 py-2 rounded-lg text-sm outline-none transition-all ${readOnly ? 'opacity-70 cursor-not-allowed' : ''}`}
+      className={`w-full px-3 py-2 rounded-lg text-sm outline-none transition-all ${readOnly ? 'cursor-not-allowed' : ''}`}
       style={{ background: 'var(--cca-input-bg)', border: '1px solid var(--cca-input-border)', color: 'var(--cca-input-text)', fontFamily: "'PT Sans', sans-serif" }}
       onFocus={e => (e.target.style.borderColor = 'var(--cca-input-focus-border)')}
       onBlur={e => (e.target.style.borderColor = 'var(--cca-input-border)')}
@@ -529,7 +551,7 @@ type BtnVariant = 'default' | 'ghost' | 'green'
 
 function CyanBtn({ children, onClick, disabled = false, variant = 'default' }: { children: React.ReactNode; onClick: () => void; disabled?: boolean; variant?: BtnVariant }) {
   const styles: Record<BtnVariant, React.CSSProperties> = {
-    default: { background: 'rgba(0,87,184,0.2)', border: '1px solid rgba(0,229,255,0.5)', color: '#00e5ff', boxShadow: '0 0 8px rgba(0,87,184,0.3)' },
+    default: { background: 'rgba(0,87,184,0.2)', border: '1px solid rgba(0,229,255,0.5)', color: '#2600ff', boxShadow: '0 0 8px rgba(0,87,184,0.3)' },
     ghost:   { background: 'var(--cca-ghost-bg)', border: '1px solid var(--cca-ghost-border)', color: 'var(--cca-ghost-text)' },
     green:   { background: 'rgba(0,176,80,0.15)', border: '1px solid rgba(0,176,80,0.5)', color: '#4dffb0', boxShadow: '0 0 8px rgba(0,176,80,0.2)' },
   }

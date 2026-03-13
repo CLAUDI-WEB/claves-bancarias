@@ -120,7 +120,7 @@ function AppRoutes({
         <button
           type="button"
           onClick={onToggleTheme}
-          className="fixed right-4 top-20 z-[60] px-3 py-1.5 rounded-md text-xs font-semibold shadow-md"
+          className="fixed right-4 top-16 z-[60] px-3 py-1.5 rounded-md text-xs font-semibold shadow-md"
           style={{
             background: 'var(--cca-toggle-bg)',
             color: 'var(--cca-toggle-text)',
