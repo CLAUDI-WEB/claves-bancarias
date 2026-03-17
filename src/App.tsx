@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import CodigoPage from './pages/CodigoPage'
 import CriptogramasPage from './pages/CriptogramasPage'
+import DemoReactBasicoPage from './pages/DemoReactBasicoPage'
 import LoginPage from './pages/LoginPage'
+import NuevaLlavePage from './pages/NuevaLlavePage'
 
 type ThemeMode = 'light' | 'dark'
 type AuthState = {
@@ -166,6 +168,28 @@ function AppRoutes({
           element={
             isLoggedIn && isCodigoValidado ? (
               <CriptogramasPage onLogout={onBackToLogin} />
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          }
+        />
+
+        <Route
+          path="/nuevas-llaves"
+          element={
+            isLoggedIn && isCodigoValidado ? (
+              <NuevaLlavePage onLogout={onBackToLogin} />
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          }
+        />
+
+        <Route
+          path="/demo-react-basico"
+          element={
+            isLoggedIn && isCodigoValidado ? (
+              <DemoReactBasicoPage onLogout={onBackToLogin} />
             ) : (
               <Navigate to="/login" replace />
             )

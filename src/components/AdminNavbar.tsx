@@ -1,9 +1,20 @@
+import { useLocation, useNavigate } from 'react-router-dom'
+
 interface AdminNavbarProps {
   user?: string
   onLogout?: () => void
 }
 
 export default function AdminNavbar({ user = 'icaro@cca.cl', onLogout }: AdminNavbarProps) {
+  const navigate = useNavigate()
+  const location = useLocation()
+
+  const navItems = [
+    { label: 'Transportar Llaves', path: '/criptogramas' },
+    { label: 'Agregar nueva llave', path: '/nuevas-llaves' },
+    // { label: 'Demo React', path: '/demo-react-basico' },
+  ]
+
   return (
     <nav
       style={{
@@ -22,12 +33,35 @@ export default function AdminNavbar({ user = 'icaro@cca.cl', onLogout }: AdminNa
         <div className="hidden sm:block h-5 w-px bg-white/30" />
       </div>
 
-      <button
-        className="hidden lg:block text-white font-semibold tracking-wide text-sm transition-colors hover:text-cyan-300"
-        style={{ textShadow: '0 0 8px rgba(0,229,255,0.4)' }}
-      >
-        Portal Administración
-      </button>
+      <div className="flex items-center gap-2 overflow-x-auto max-w-full">
+        {navItems.map(item => {
+          const isActive = location.pathname.startsWith(item.path)
+
+          return (
+            <button
+              key={item.path}
+              type="button"
+              onClick={() => navigate(item.path)}
+              className="px-3 py-1 rounded-full text-xs font-semibold tracking-wide transition-all"
+              style={
+                isActive
+                  ? {
+                      background: '#00e5ff',
+                      color: '#05315c',
+                      boxShadow: '0 0 10px rgba(0,229,255,0.55)',
+                    }
+                  : {
+                      background: 'rgba(255,255,255,0.12)',
+                      color: '#e8f8ff',
+                      border: '1px solid rgba(0,229,255,0.35)',
+                    }
+              }
+            >
+              {item.label}
+            </button>
+          )
+        })}
+      </div>
 
       <div className="ml-auto flex items-center gap-4 text-sm">
         <span className="hidden sm:block text-white/70 text-xs">

@@ -119,8 +119,9 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
     setCriptogramas(prev => prev.map(c => (c.id === id ? { ...c, ...cambios } : c)))
   }
 
-  const eliminarUltimoCriptograma = () =>
-    setCriptogramas(p => p.slice(0, -1))
+  const eliminarCriptograma = (id: number) => {
+    setCriptogramas(prev => prev.filter(c => c.id !== id))
+  }
 
   const abrirModalComponente1 = () => {
     setModalUsuario('')
@@ -245,8 +246,13 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
                     </div>
                   )}
                   {criptogramas.map((c, i) => (
-                    <div key={c.id} className="space-y-2.5">
-                      <label className="text-xs mb-1 block" style={{ color: CCA.blue }}>criptograma {i + 1}</label>
+                    <div key={c.id} className="space-y-2.5 rounded-lg p-3" style={{ border: `1px solid ${CCA.softCyanBorder}` }}>
+                      <div className="flex items-center justify-between gap-2">
+                        <label className="text-xs mb-1 block" style={{ color: CCA.blue }}>criptograma {i + 1}</label>
+                        <CyanBtn onClick={() => eliminarCriptograma(c.id)} variant="ghost">
+                          Eliminar criptograma
+                        </CyanBtn>
+                      </div>
                       <input
                         type="text"
                         value={c.nombreLlave}
@@ -307,9 +313,6 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
 
                 <div className="flex flex-wrap gap-2">
                   <CyanBtn onClick={agregarCriptograma}>+ Agregar Nuevo Criptograma</CyanBtn>
-                  <CyanBtn onClick={eliminarUltimoCriptograma} disabled={criptogramas.length === 0} variant="ghost">
-                    − Eliminar Último Criptograma
-                  </CyanBtn>
                 </div>
               </div>
             )}
