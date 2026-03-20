@@ -26,25 +26,30 @@ const CCA = {
 
 export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
   const navigate = useNavigate()
-  const [usuario, setUsuario] = useState('')
-  const [contrasena, setContrasena] = useState('')
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
   const [error, setError] = useState('')
 
-  const credencialesDemo = {
-    usuario: 'admin',
-    contrasena: '123456',
+  const demoCredentials = {
+    username: 'admin',
+    password: '123456',
   }
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
 
+    const trimmedUsername = username.trim()
+    const trimmedPassword = password.trim()
+
     if (
-      usuario.trim() === credencialesDemo.usuario &&
-      contrasena.trim() === credencialesDemo.contrasena
+      trimmedUsername === demoCredentials.username &&
+      trimmedPassword === demoCredentials.password
     ) {
       setError('')
       onLoginSuccess()
-      navigate('/codigo')
+      setTimeout(() => {
+        navigate('/criptogramas')
+      }, 100)
       return
     }
 
@@ -83,8 +88,8 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
             </label>
             <input
               type="text"
-              value={usuario}
-              onChange={e => setUsuario(e.target.value)}
+              value={username}
+              onChange={e => setUsername(e.target.value)}
               placeholder="admin"
               className="w-full px-3 py-2 rounded text-sm outline-none"
               style={{
@@ -102,8 +107,8 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
             </label>
             <input
               type="password"
-              value={contrasena}
-              onChange={e => setContrasena(e.target.value)}
+              value={password}
+              onChange={e => setPassword(e.target.value)}
               placeholder="123456"
               className="w-full px-3 py-2 rounded text-sm outline-none"
               style={{

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import CodigoPage from './pages/CodigoPage'
 import CriptogramasPage from './pages/CriptogramasPage'
 import DemoReactBasicoPage from './pages/DemoReactBasicoPage'
 import LoginPage from './pages/LoginPage'
@@ -63,11 +62,14 @@ function App() {
   const handleLoginSuccess = () => {
     setIsLoggedIn(true)
     setIsCodigoValidado(false)
+
+    window.localStorage.setItem(
+      AUTH_STORAGE_KEY,
+      JSON.stringify({ isLoggedIn: true, isCodigoValidado: false }),
+    )
   }
 
-  const handleCodeSuccess = () => {
-    setIsCodigoValidado(true)
-  }
+
 
   const handleBackToLogin = () => {
     setIsLoggedIn(false)
@@ -86,7 +88,6 @@ function App() {
         isLoggedIn={isLoggedIn}
         isCodigoValidado={isCodigoValidado}
         onLoginSuccess={handleLoginSuccess}
-        onCodeSuccess={handleCodeSuccess}
         onBackToLogin={handleBackToLogin}
       />
 
@@ -100,7 +101,6 @@ interface AppRoutesProps {
   isLoggedIn: boolean
   isCodigoValidado: boolean
   onLoginSuccess: () => void
-  onCodeSuccess: () => void
   onBackToLogin: () => void
 }
 
@@ -108,9 +108,7 @@ function AppRoutes({
   themeMode,
   onToggleTheme,
   isLoggedIn,
-  isCodigoValidado,
   onLoginSuccess,
-  onCodeSuccess,
   onBackToLogin,
 }: AppRoutesProps) {
   const location = useLocation()
@@ -134,11 +132,22 @@ function AppRoutes({
       )}
 
       <Routes>
+        {/* Antes la ruta raiz evaluaba tambien isCodigoValidado:
         <Route
           path="/"
           element={
             <Navigate
               to={isLoggedIn ? (isCodigoValidado ? '/criptogramas' : '/codigo') : '/login'}
+              replace
+            />
+          }
+        />
+        */}
+        <Route
+          path="/"
+          element={
+            <Navigate
+              to={isLoggedIn ? '/criptogramas' : '/login'}
               replace
             />
           }
@@ -149,20 +158,14 @@ function AppRoutes({
           element={<LoginPage onLoginSuccess={onLoginSuccess} />}
         />
 
+
+        {/* Si quieren que vuelva a codigo, cambiar /criptogramas por /codigo */}
         <Route
           path="/codigo"
-          element={
-            isLoggedIn ? (
-              <CodigoPage
-                onCodeSuccess={onCodeSuccess}
-                onBackToLogin={onBackToLogin}
-              />
-            ) : (
-              <Navigate to="/login" replace />
-            )
-          }
+          element={<Navigate to="/criptogramas" replace />}
         />
 
+        {/* Antes /criptogramas exigia login y codigo validado:
         <Route
           path="/criptogramas"
           element={
@@ -173,7 +176,19 @@ function AppRoutes({
             )
           }
         />
+        */}
+        <Route
+          path="/criptogramas"
+          element={
+            isLoggedIn ? (
+              <CriptogramasPage onLogout={onBackToLogin} />
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          }
+        />
 
+        {/* Antes /nuevas-llaves exigia login y codigo validado:
         <Route
           path="/nuevas-llaves"
           element={
@@ -184,17 +199,25 @@ function AppRoutes({
             )
           }
         />
-
+        */}
         <Route
-          path="/demo-react-basico"
+          path="/nuevas-llaves"
           element={
-            isLoggedIn && isCodigoValidado ? (
-              <DemoReactBasicoPage onLogout={onBackToLogin} />
+            isLoggedIn ? (
+              <NuevaLlavePage onLogout={onBackToLogin} />
             ) : (
               <Navigate to="/login" replace />
             )
           }
         />
+
+
+
+         <Route
+          path="/demo-react-basico"
+          element={<DemoReactBasicoPage onLogout={onBackToLogin} />}
+        />
+
 
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>

@@ -30,32 +30,32 @@ const CCA = {
   overlayBg: 'var(--cca-overlay-bg)',
 }
 
-interface Criptograma {
+interface Cryptogram {
   id: number
-  nombreLlave: string
-  criptogramaTransporte: string
-  nombreBanco: string
-  tipoLlave: string
-  validado: boolean
+  keyName: string
+  transportCryptogram: string
+  bankName: string
+  keyType: string
+  validated: boolean
 }
 
-interface ComponenteTransporte {
+interface TransportComponent {
   label: string
   value: string
   kcv: string
-  usuario?: string
-  contrasena?: string
+  user?: string
+  password?: string
 }
 
 interface CriptogramasPageProps {
   onLogout: () => void
 }
 
-const COMPONENTE_1_LABEL = 'Componente de Transporte 1'
-const COMPONENTE_2_LABEL = 'Componente de Transporte 2'
+const COMPONENT_1_LABEL = 'Componente de Transporte 1'
+const COMPONENT_2_LABEL = 'Componente de Transporte 2'
 
-function generarKcvComponenteMock(componente: string) {
-  const base = componente.trim().toUpperCase()
+function generateComponentKcvMock(component: string) {
+  const base = component.trim().toUpperCase()
   if (!base) return ''
 
   let hash = 0
@@ -66,8 +66,8 @@ function generarKcvComponenteMock(componente: string) {
   return hash.toString(16).toUpperCase().padStart(8, '0').slice(0, 6)
 }
 
-function generarKcvCombinadoMock(componente1: string, componente2: string) {
-  const base = `${componente1.trim().toUpperCase()}|${componente2.trim().toUpperCase()}`
+function generateCombinedKcvMock(component1: string, component2: string) {
+  const base = `${component1.trim().toUpperCase()}|${component2.trim().toUpperCase()}`
   let hash = 0
 
   for (let i = 0; i < base.length; i += 1) {
@@ -79,129 +79,129 @@ function generarKcvCombinadoMock(componente1: string, componente2: string) {
 }
 
 export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
-  const [criptogramas, setCriptogramas] = useState<Criptograma[]>([])
-  const [componentes,  setComponentes]  = useState<ComponenteTransporte[]>([])
+  const [cryptograms, setCryptograms] = useState<Cryptogram[]>([])
+  const [components,  setComponents]  = useState<TransportComponent[]>([])
   const [saved,        setSaved]        = useState(false)
 
-  const [modalComponente1Open, setModalComponente1Open] = useState(false)// lo uso para controlar la apertura del modal 1
-  const [modalUsuario, setModalUsuario] = useState('')
-  const [modalContrasena, setModalContrasena] = useState('')
-  const [modalComponente1, setModalComponente1] = useState('')
-  const [modalComponente2Open, setModalComponente2Open] = useState(false) // lo uso para controlar la apertura del modal 2
-  const [modalUsuario2, setModalUsuario2] = useState('')
-  const [modalContrasena2, setModalContrasena2] = useState('')
-  const [modalComponente2, setModalComponente2] = useState('')
+  const [isComp1ModalOpen, setIsComp1ModalOpen] = useState(false)// modal 1
+  const [modalUser1, setModalUser1] = useState('')
+  const [modalPass1, setModalPass1] = useState('')
+  const [modalComp1, setModalComp1] = useState('')
+  const [isComp2ModalOpen, setIsComp2ModalOpen] = useState(false) // modal 2
+  const [modalUser2, setModalUser2] = useState('')
+  const [modalPass2, setModalPass2] = useState('')
+  const [modalComp2, setModalComp2] = useState('')
 
-  const kcvCombinado = useMemo(() => {
-    const componente1 = componentes.find(c => c.label === COMPONENTE_1_LABEL)?.value.trim() ?? ''
-    const componente2 = componentes.find(c => c.label === COMPONENTE_2_LABEL)?.value.trim() ?? ''
+  const combinedKcv = useMemo(() => {
+    const component1 = components.find(c => c.label === COMPONENT_1_LABEL)?.value.trim() ?? ''
+    const component2 = components.find(c => c.label === COMPONENT_2_LABEL)?.value.trim() ?? ''
 
-    if (!componente1 || !componente2) {
+    if (!component1 || !component2) {
       return ''
     }
 
-    return generarKcvCombinadoMock(componente1, componente2)
-  }, [componentes])
+    return generateCombinedKcvMock(component1, component2)
+  }, [components])
 
-  const componentesBloqueados = Boolean(kcvCombinado)
+  const componentsLocked = Boolean(combinedKcv)
 
-  const agregarCriptograma = () =>
-    setCriptogramas(p => [...p, {
+  const addCryptogram = () =>
+    setCryptograms(p => [...p, {
       id: Date.now(),
-      nombreLlave: '',
-      criptogramaTransporte: '',
-      nombreBanco: '',
-      tipoLlave: '',
-      validado: false,
+      keyName: '',
+      transportCryptogram: '',
+      bankName: '',
+      keyType: '',
+      validated: false,
     }])
 
-  const actualizarCriptograma = (id: number, cambios: Partial<Criptograma>) => {
-    setCriptogramas(prev => prev.map(c => (c.id === id ? { ...c, ...cambios } : c)))
+  const updateCryptogram = (id: number, changes: Partial<Cryptogram>) => {
+    setCryptograms(prev => prev.map(c => (c.id === id ? { ...c, ...changes } : c)))
   }
 
-  const eliminarCriptograma = (id: number) => {
-    setCriptogramas(prev => prev.filter(c => c.id !== id))
+  const removeCryptogram = (id: number) => {
+    setCryptograms(prev => prev.filter(c => c.id !== id))
   }
 
-  const abrirModalComponente1 = () => {
-    setModalUsuario('')
-    setModalContrasena('')
-    setModalComponente1('')
-    setModalComponente1Open(true)
+  const openComp1Modal = () => {
+    setModalUser1('')
+    setModalPass1('')
+    setModalComp1('')
+    setIsComp1ModalOpen(true)
   }
 
-  const abrirModalComponente2 = () => {
-    setModalUsuario2('')
-    setModalContrasena2('')
-    setModalComponente2('')
-    setModalComponente2Open(true)
+  const openComp2Modal = () => {
+    setModalUser2('')
+    setModalPass2('')
+    setModalComp2('')
+    setIsComp2ModalOpen(true)
   }
 
-  const guardarComponenteTransporte1 = () => {
-    const valorComponente = modalComponente1.trim()
-    if (!valorComponente) return
-    const kcv = generarKcvComponenteMock(valorComponente)
+  const saveTransportComponent1 = () => {
+    const componentValue = modalComp1.trim()
+    if (!componentValue) return
+    const kcv = generateComponentKcvMock(componentValue)
 
-    setComponentes(prev => {
-      const index = prev.findIndex(c => c.label === COMPONENTE_1_LABEL)
+    setComponents(prev => {
+      const index = prev.findIndex(c => c.label === COMPONENT_1_LABEL)
       if (index === -1) {
         return [...prev, {
-          label: COMPONENTE_1_LABEL,
-          value: valorComponente,
+          label: COMPONENT_1_LABEL,
+          value: componentValue,
           kcv,
-          usuario: modalUsuario.trim(),
-          contrasena: modalContrasena,
+          user: modalUser1.trim(),
+          password: modalPass1,
         }]
       }
 
       const next = [...prev]
       next[index] = {
         ...next[index],
-        value: valorComponente,
+        value: componentValue,
         kcv,
-        usuario: modalUsuario.trim(),
-        contrasena: modalContrasena,
+        user: modalUser1.trim(),
+        password: modalPass1,
       }
       return next
     })
 
-    setModalComponente1Open(false)
+    setIsComp1ModalOpen(false)
   }
 
-  const guardarComponenteTransporte2 = () => {
-    const valorComponente = modalComponente2.trim()
-    if (!valorComponente) return
-    const kcv = generarKcvComponenteMock(valorComponente)
+  const saveTransportComponent2 = () => {
+    const componentValue = modalComp2.trim()
+    if (!componentValue) return
+    const kcv = generateComponentKcvMock(componentValue)
 
-    setComponentes(prev => {
-      const index = prev.findIndex(c => c.label === COMPONENTE_2_LABEL)
+    setComponents(prev => {
+      const index = prev.findIndex(c => c.label === COMPONENT_2_LABEL)
       if (index === -1) {
         return [...prev, {
-          label: COMPONENTE_2_LABEL,
-          value: valorComponente,
+          label: COMPONENT_2_LABEL,
+          value: componentValue,
           kcv,
-          usuario: modalUsuario2.trim(),
-          contrasena: modalContrasena2,
+          user: modalUser2.trim(),
+          password: modalPass2,
         }]
       }
 
       const next = [...prev]
       next[index] = {
         ...next[index],
-        value: valorComponente,
+        value: componentValue,
         kcv,
-        usuario: modalUsuario2.trim(),
-        contrasena: modalContrasena2,
+        user: modalUser2.trim(),
+        password: modalPass2,
       }
       return next
     })
 
-    setModalComponente2Open(false)
+    setIsComp2ModalOpen(false)
   }
 
-  const limpiar = () => { setComponentes([]) }
+  const reset = () => { setComponents([]) }
 
-  const guardarHSM = () => { setSaved(true); setTimeout(() => setSaved(false), 2200) }
+  const saveHsm = () => { setSaved(true); setTimeout(() => setSaved(false), 2200) }
 
   return (
     <div
@@ -222,41 +222,44 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
           }}
         >
           <div
-            className="px-6 py-3 flex items-center gap-3"
+            className="px-6 py-3 flex items-center justify-between gap-3"
             style={{ background: `linear-gradient(90deg, ${CCA.blueDark}cc, ${CCA.greenDark}88)` }}
           >
-            <div className="w-2 h-2 rounded-full" style={{ background: CCA.cyan, boxShadow: `0 0 8px ${CCA.cyan}` }} />
-            <span className="text-xs font-semibold tracking-widest uppercase" style={{ color: CCA.cyan }}>
-              Módulo de Seguridad · HSM
-            </span>
+            <div className="flex items-center gap-3">
+              <div className="w-2 h-2 rounded-full" style={{ background: CCA.cyan, boxShadow: `0 0 8px ${CCA.cyan}` }} />
+              <span className="text-xs font-semibold tracking-widest uppercase" style={{ color: CCA.cyan }}>
+                Módulo de Seguridad · HSM
+              </span>
+            </div>
+            <CyanBtn onClick={reset} variant="ghost">Reiniciar</CyanBtn>
           </div>
 
           <div className="flex flex-col">
 
-            {kcvCombinado && (
+            {combinedKcv && (
               <div
                 className="order-2 p-8"
                 style={{ borderTop: `1px solid ${CCA.cyanBorder}` }}
               >
                 <SectionTitle>Criptogramas</SectionTitle>
                 <div className="space-y-5 mb-6">
-                  {criptogramas.length === 0 && (
+                  {cryptograms.length === 0 && (
                     <div className="text-center py-8 rounded-lg text-sm" style={{ color: CCA.textMuted, border: `1px dashed ${CCA.dashedBorder}` }}>
                       Sin criptogramas agregados
                     </div>
                   )}
-                  {criptogramas.map((c, i) => (
+                  {cryptograms.map((c, i) => (
                     <div key={c.id} className="space-y-2.5 rounded-lg p-3" style={{ border: `1px solid ${CCA.softCyanBorder}` }}>
                       <div className="flex items-center justify-between gap-2">
                         <label className="text-xs mb-1 block" style={{ color: CCA.blue }}>criptograma {i + 1}</label>
-                        <CyanBtn onClick={() => eliminarCriptograma(c.id)} variant="ghost">
+                        <CyanBtn onClick={() => removeCryptogram(c.id)} variant="ghost">
                           Eliminar criptograma
                         </CyanBtn>
                       </div>
                       <input
                         type="text"
-                        value={c.nombreLlave}
-                        onChange={e => actualizarCriptograma(c.id, { nombreLlave: e.target.value })}
+                        value={c.keyName}
+                        onChange={e => updateCryptogram(c.id, { keyName: e.target.value })}
                         placeholder="Nombre de la llave"
                         className="w-full px-3 py-2 rounded text-sm outline-none"
                         style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
@@ -265,39 +268,28 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
                       <div className="flex items-center gap-2">
                         <input
                           type="text"
-                          value={c.criptogramaTransporte}
-                          onChange={e => actualizarCriptograma(c.id, { criptogramaTransporte: e.target.value })}
+                          value={c.transportCryptogram}
+                          onChange={e => updateCryptogram(c.id, { transportCryptogram: e.target.value })}
                           placeholder="Criptograma de transporte"
                           className="flex-1 px-3 py-2 rounded text-sm outline-none"
                           style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
                         />
-                        {/* <button
-                          onClick={() => actualizarCriptograma(c.id, { validado: !c.validado })}
-                          className="h-8 w-8 rounded text-xs font-bold"
-                          style={{
-                            background: c.validado ? 'rgba(0,229,255,0.95)' : 'rgba(0,229,255,0.15)',
-                            color: c.validado ? '#04203a' : CCA.cyan,
-                            border: `1px solid ${CCA.softCyanStrong}`,
-                            boxShadow: c.validado ? '0 0 10px rgba(0,229,255,0.35)' : 'none',
-                          }}
-                        >
-                          ✓
-                        </button> */}
+
                       </div>
 
                       <label className="text-xs mb-1 block" style={{ color: CCA.blue }}>Etiquetas criptograma {i + 1}</label>
                       <input
                         type="text"
-                        value={c.nombreBanco}
-                        onChange={e => actualizarCriptograma(c.id, { nombreBanco: e.target.value })}
+                        value={c.bankName}
+                        onChange={e => updateCryptogram(c.id, { bankName: e.target.value })}
                         placeholder="Nombre de banco"
                         className="w-full px-3 py-2 rounded text-sm outline-none"
                         style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
                       />
 
                       <select
-                        value={c.tipoLlave}
-                        onChange={e => actualizarCriptograma(c.id, { tipoLlave: e.target.value })}
+                        value={c.keyType}
+                        onChange={e => updateCryptogram(c.id, { keyType: e.target.value })}
                         className="w-full px-3 py-2 rounded text-sm outline-none"
                         style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
                       >
@@ -312,7 +304,7 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
                 </div>
 
                 <div className="flex flex-wrap gap-2">
-                  <CyanBtn onClick={agregarCriptograma}>+ Agregar Nuevo Criptograma</CyanBtn>
+                  <CyanBtn onClick={addCryptogram}>+ Agregar Nuevo Criptograma</CyanBtn>
                 </div>
               </div>
             )}
@@ -320,50 +312,44 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
             <div className="order-1 p-8">
               <SectionTitle>Llave de Transporte</SectionTitle>
       
-              <div className="flex flex-col gap-2 mb-6">
-                <CyanBtn onClick={abrirModalComponente1} disabled={componentesBloqueados}>+ Agregar Componente de Transporte 1</CyanBtn>
-                <CyanBtn onClick={abrirModalComponente2} disabled={componentesBloqueados}>+ Agregar Componente de Transporte 2</CyanBtn>
-                <div className="flex gap-2 mt-1">
-                  <CyanBtn onClick={limpiar} variant="ghost">Limpiar</CyanBtn>
+              {/* Botones lado a lado */}
+              <div className="flex gap-3 mb-3">
+                <div className="flex-1 flex flex-col gap-2">
+                  <CyanBtn onClick={openComp1Modal} disabled={componentsLocked}>+ Agregar Componente de Transporte 1</CyanBtn>
+                  {components.find(c => c.label === COMPONENT_1_LABEL) && (
+                    <div className="flex items-center gap-2 px-1">
+                      <span className="text-xs" style={{ color: CCA.textMuted }}>KCV:</span>
+                      <input readOnly value={components.find(c => c.label === COMPONENT_1_LABEL)!.kcv} className="w-28 px-2 py-1 rounded text-xs outline-none"
+                        style={{ background: CCA.softCyanBg, border: `1px solid ${CCA.softCyanBorder}`, color: CCA.cyan, fontFamily: "'PT Sans', sans-serif" }} />
+                    </div>
+                  )}
+                </div>
+                <div className="flex-1 flex flex-col gap-2">
+                  <CyanBtn onClick={openComp2Modal} disabled={componentsLocked}>+ Agregar Componente de Transporte 2</CyanBtn>
+                  {components.find(c => c.label === COMPONENT_2_LABEL) && (
+                    <div className="flex items-center gap-2 px-1">
+                      <span className="text-xs" style={{ color: CCA.textMuted }}>KCV:</span>
+                      <input readOnly value={components.find(c => c.label === COMPONENT_2_LABEL)!.kcv} className="w-28 px-2 py-1 rounded text-xs outline-none"
+                        style={{ background: CCA.softCyanBg, border: `1px solid ${CCA.softCyanBorder}`, color: CCA.cyan, fontFamily: "'PT Sans', sans-serif" }} />
+                    </div>
+                  )}
                 </div>
               </div>
-              <div className="space-y-4">
-                {componentes.map((comp, i) => (
-                  <div key={i}>
-                    <label className="text-xs mb-1 block" style={{ color: CCA.blue }}>{comp.label}</label>
-                    <div className="flex items-center gap-2">
-                      <div className="w-1/2 min-w-[260px]">
-                        <HexInput
-                          value={comp.value}
-                          onChange={val => setComponentes(p => p.map((c, idx) => idx === i ? { ...c, value: val, kcv: generarKcvComponenteMock(val) } : c))}
-                          placeholder="Valor del componente..."
-                          readOnly={componentesBloqueados}
-                        />
-                      </div>
-                      <div className="flex items-center gap-2 shrink-0">
-                        <span className="text-xs" style={{ color: CCA.textMuted }}>KCV:</span>
-                        <input readOnly value={comp.kcv || (comp.value ? generarKcvComponenteMock(comp.value) : '—')} className="w-28 px-2 py-1 rounded text-xs outline-none"
-                          style={{ background: CCA.softCyanBg, border: `1px solid ${CCA.softCyanBorder}`, color: CCA.cyan, fontFamily: "'PT Sans', sans-serif" }} />
-                      </div>
-                    </div>
-                  </div>
-                ))}
-                {kcvCombinado && (
-                  <div className="mt-3 flex items-center gap-3 px-4 py-2.5 rounded-lg"
-                    style={{ background: 'rgba(0,176,80,0.1)', border: '1px solid rgba(0,176,80,0.3)' }}>
-                    <span className="text-xs" style={{ color: CCA.green }}>KCV combinado</span>
-                    <span className="font-bold tracking-widest" style={{ color: '#4dffb0', fontFamily: "'PT Sans', sans-serif", fontSize: '0.85rem' }}>
-                      {kcvCombinado}
-                    </span>
-                  </div>
-                )}
-              </div>
+              {combinedKcv && (
+                <div className="mt-3 flex items-center gap-3 px-4 py-2.5 rounded-lg"
+                  style={{ background: 'rgba(0,176,80,0.1)', border: '1px solid rgba(0,176,80,0.3)' }}>
+                  <span className="text-xs" style={{ color: CCA.green }}>KCV combinado</span>
+                  <span className="font-bold tracking-widest" style={{ color: '#4dffb0', fontFamily: "'PT Sans', sans-serif", fontSize: '0.85rem' }}>
+                    {combinedKcv}
+                  </span>
+                </div>
+              )}
             </div>
           </div>
 
           <div className="px-8 py-6 flex justify-center" style={{ borderTop: `1px solid ${CCA.cyanBorder}`, background: CCA.softCyanBg }}>
             <button
-              onClick={guardarHSM}
+              onClick={saveHsm}
               className="w-full max-w-md py-4 rounded-xl font-bold text-base tracking-widest transition-all duration-200 active:scale-95"
               style={{
                 background: saved ? `linear-gradient(135deg, ${CCA.greenDark}, ${CCA.green})` : `linear-gradient(135deg, ${CCA.blueDark}, ${CCA.blue})`,
@@ -380,7 +366,7 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
         </div>
       </div>
 
-      {modalComponente1Open && (
+      {isComp1ModalOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center px-4"
           style={{ background: CCA.overlayBg }}
@@ -398,7 +384,7 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
                 Ingresar Componente de Transporte 1
               </h3>
               <button
-                onClick={() => setModalComponente1Open(false)}
+                onClick={() => setIsComp1ModalOpen(false)}
                 className="px-2 text-xl leading-none"
                 style={{ color: CCA.textMuted }}
               >
@@ -411,8 +397,8 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
                 <label className="mb-1 block text-xs" style={{ color: CCA.blue }}>Usuario</label>
                 <input 
                   type="text"
-                  value={modalUsuario}
-                  onChange={e => setModalUsuario(e.target.value)}
+                  value={modalUser1}
+                  onChange={e => setModalUser1(e.target.value)}
                   placeholder="Usuario Componente 1"
                   className="w-full px-3 py-2 rounded text-sm outline-none"
                   style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
@@ -423,8 +409,8 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
                 <label className="mb-1 block text-xs" style={{ color: CCA.blue }}>Contraseña</label>
                 <input
                   type="password"
-                  value={modalContrasena}
-                  onChange={e => setModalContrasena(e.target.value)}
+                  value={modalPass1}
+                  onChange={e => setModalPass1(e.target.value)}
                   placeholder="Password"
                   className="w-full px-3 py-2 rounded text-sm outline-none"
                   style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
@@ -435,8 +421,8 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
                 <label className="mb-1 block text-xs" style={{ color: CCA.blue }}>Componente 1</label>
                 <input
                   type="text"
-                  value={modalComponente1}
-                  onChange={e => setModalComponente1(e.target.value)}
+                  value={modalComp1}
+                  onChange={e => setModalComp1(e.target.value)}
                   placeholder="Componente 1"
                   className="w-full px-3 py-2 rounded text-sm outline-none"
                   style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
@@ -445,7 +431,7 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
             </div>
 
             <div className="mt-5 flex justify-center">
-              <CyanBtn onClick={guardarComponenteTransporte1} disabled={!modalComponente1.trim()}>
+              <CyanBtn onClick={saveTransportComponent1} disabled={!modalComp1.trim() || !modalUser1.trim() || !modalPass1.trim()}>
                 Agregar Componente 1
               </CyanBtn>
             </div>
@@ -453,7 +439,7 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
         </div>
       )}
 
-      {modalComponente2Open && (
+      {isComp2ModalOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center px-4"
           style={{ background: CCA.overlayBg }}
@@ -471,7 +457,7 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
                 Ingresar Componente de Transporte 2
               </h3>
               <button
-                onClick={() => setModalComponente2Open(false)}
+                onClick={() => setIsComp2ModalOpen(false)}
                 className="px-2 text-xl leading-none"
                 style={{ color: CCA.textMuted }}
               >
@@ -484,8 +470,8 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
                 <label className="mb-1 block text-xs" style={{ color: CCA.blue }}>Usuario</label>
                 <input
                   type="text"
-                  value={modalUsuario2}
-                  onChange={e => setModalUsuario2(e.target.value)}
+                  value={modalUser2}
+                  onChange={e => setModalUser2(e.target.value)}
                   placeholder="Usuario Componente 2"
                   className="w-full px-3 py-2 rounded text-sm outline-none"
                   style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
@@ -496,8 +482,8 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
                 <label className="mb-1 block text-xs" style={{ color: CCA.blue }}>Contraseña</label>
                 <input
                   type="password"
-                  value={modalContrasena2}
-                  onChange={e => setModalContrasena2(e.target.value)}
+                  value={modalPass2}
+                  onChange={e => setModalPass2(e.target.value)}
                   placeholder="Password"
                   className="w-full px-3 py-2 rounded text-sm outline-none"
                   style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
@@ -508,8 +494,8 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
                 <label className="mb-1 block text-xs" style={{ color: CCA.blue }}>Componente 2</label>
                 <input
                   type="text"
-                  value={modalComponente2}
-                  onChange={e => setModalComponente2(e.target.value)}
+                  value={modalComp2}
+                  onChange={e => setModalComp2(e.target.value)}
                   placeholder="Componente 2"
                   className="w-full px-3 py-2 rounded text-sm outline-none"
                   style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
@@ -518,7 +504,7 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
             </div>
 
             <div className="mt-5 flex justify-center">
-              <CyanBtn onClick={guardarComponenteTransporte2} disabled={!modalComponente2.trim()}>
+              <CyanBtn onClick={saveTransportComponent2} disabled={!modalComp2.trim() || !modalUser2.trim() || !modalPass2.trim()}>
                 Agregar Componente 2
               </CyanBtn>
             </div>
@@ -535,18 +521,6 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
       style={{ color: 'var(--cca-text-primary)', borderBottom: '1px solid var(--cca-input-border)', fontFamily: "'PT Sans', sans-serif", letterSpacing: '0.05em' }}>
       {children}
     </h2>
-  )
-}
-
-function HexInput({ value, onChange, placeholder, readOnly = false }: { 
-  value: string; onChange: (v: string) => void; placeholder?: string; readOnly?: boolean }) {
-  return (
-    <input type="text" value={value} onChange={e => !readOnly && onChange(e.target.value)} placeholder={placeholder} readOnly={readOnly}
-      className={`w-full px-3 py-2 rounded-lg text-sm outline-none transition-all ${readOnly ? 'cursor-not-allowed' : ''}`}
-      style={{ background: 'var(--cca-input-bg)', border: '1px solid var(--cca-input-border)', color: 'var(--cca-input-text)', fontFamily: "'PT Sans', sans-serif" }}
-      onFocus={e => (e.target.style.borderColor = 'var(--cca-input-focus-border)')}
-      onBlur={e => (e.target.style.borderColor = 'var(--cca-input-border)')}
-    />
   )
 }
 

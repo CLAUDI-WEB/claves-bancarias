@@ -12,7 +12,7 @@ export default function AdminNavbar({ user = 'icaro@cca.cl', onLogout }: AdminNa
   const navItems = [
     { label: 'Transportar Llaves', path: '/criptogramas' },
     { label: 'Agregar nueva llave', path: '/nuevas-llaves' },
-    // { label: 'Demo React', path: '/demo-react-basico' },
+    // { label: 'Demo React', path: '/demo-react-basico' }, demo pruebas de codigo basico , se eliminara luego 
   ]
 
   return (

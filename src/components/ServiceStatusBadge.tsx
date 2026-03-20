@@ -8,7 +8,7 @@ interface ServiceStatusBadgeProps {
 type EstadoServicio = 'consultando' | 'disponible' | 'no_disponible'
 
 // Flujo 2: (simula una llamada a backend)
-// Punto Axios 1: este mock es donde tentativamente debes comenzar a llamar a axios
+// Punto Axios 1: este mock es donde tentativamente  comenzare  a llamar a axios cuando lo cree no borrar
 function consultarEstadoServicioMock() {
   return new Promise<boolean>((resolve) => {
     setTimeout(() => resolve(true), 650)
@@ -19,7 +19,7 @@ export default function ServiceStatusBadge({
   intervaloMs = 10_000,
   className = 'fixed right-4 top-28 z-[55]',
 }: ServiceStatusBadgeProps) {
-  // Flujo 1: variables para status servicio
+  // Flujo 1: declaro variales de funciones especiales react para manejo de estados
   const [estadoServicio, setEstadoServicio] = useState<EstadoServicio>('consultando')
   const [ultimaConsultaServicio, setUltimaConsultaServicio] = useState('--:--:--')
   const [contadorConsultasServicio, setContadorConsultasServicio] = useState(0)
