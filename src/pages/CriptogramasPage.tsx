@@ -48,6 +48,8 @@ interface TransportComponent {
 }
 
 interface CriptogramasPageProps {
+  username: string
+  password: string
   onLogout: () => void
 }
 
@@ -78,7 +80,7 @@ function generateCombinedKcvMock(component1: string, component2: string) {
   return `${hex.slice(0, 4)} ${hex.slice(4, 8)} ${hex.slice(8, 12)} MOCK`
 }
 
-export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
+export default function CriptogramasPage({ username, password, onLogout }: CriptogramasPageProps) {
   const [cryptograms, setCryptograms] = useState<Cryptogram[]>([])
   const [components,  setComponents]  = useState<TransportComponent[]>([])
   const [saved,        setSaved]        = useState(false)
@@ -104,6 +106,9 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
   }, [components])
 
   const componentsLocked = Boolean(combinedKcv)
+  const isComp2UserRepeated =
+    modalUser2.trim().length > 0 &&
+    modalUser2.trim().toLowerCase() === username.trim().toLowerCase()
 
   const addCryptogram = () =>
     setCryptograms(p => [...p, {
@@ -124,8 +129,8 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
   }
 
   const openComp1Modal = () => {
-    setModalUser1('')
-    setModalPass1('')
+    setModalUser1(username)
+    setModalPass1(password)
     setModalComp1('')
     setIsComp1ModalOpen(true)
   }
@@ -171,6 +176,7 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
   const saveTransportComponent2 = () => {
     const componentValue = modalComp2.trim()
     if (!componentValue) return
+    if (isComp2UserRepeated) return
     const kcv = generateComponentKcvMock(componentValue)
 
     setComponents(prev => {
@@ -208,7 +214,7 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
       className="min-h-screen flex flex-col"
       style={{ background: `linear-gradient(160deg, ${CCA.bgMain} 0%, ${CCA.bgMid} 60%, ${CCA.bgEnd} 100%)` }}
     >
-      <AdminNavbar onLogout={onLogout} />
+      <AdminNavbar user={username} onLogout={onLogout} />
       <ServiceStatusBadge intervaloMs={10_000} />
       <div className="w-full h-1" style={{ background: `linear-gradient(90deg, ${CCA.blue}, ${CCA.green})` }} />
 
@@ -398,7 +404,7 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
                 <input 
                   type="text"
                   value={modalUser1}
-                  onChange={e => setModalUser1(e.target.value)}
+                  readOnly
                   placeholder="Usuario Componente 1"
                   className="w-full px-3 py-2 rounded text-sm outline-none"
                   style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
@@ -410,7 +416,7 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
                 <input
                   type="password"
                   value={modalPass1}
-                  onChange={e => setModalPass1(e.target.value)}
+                  readOnly
                   placeholder="Password"
                   className="w-full px-3 py-2 rounded text-sm outline-none"
                   style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
@@ -431,7 +437,7 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
             </div>
 
             <div className="mt-5 flex justify-center">
-              <CyanBtn onClick={saveTransportComponent1} disabled={!modalComp1.trim() || !modalUser1.trim() || !modalPass1.trim()}>
+              <CyanBtn onClick={saveTransportComponent1} disabled={!modalComp1.trim()}>
                 Agregar Componente 1
               </CyanBtn>
             </div>
@@ -472,10 +478,16 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
                   type="text"
                   value={modalUser2}
                   onChange={e => setModalUser2(e.target.value)}
+                  autoComplete="off"
                   placeholder="Usuario Componente 2"
                   className="w-full px-3 py-2 rounded text-sm outline-none"
                   style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
                 />
+                {isComp2UserRepeated && (
+                  <p className="mt-1 text-[11px]" style={{ color: '#ff8a8a' }}>
+                    El usuario del Componente 2 debe ser distinto al del Componente 1.
+                  </p>
+                )}
               </div>
 
               <div>
@@ -484,6 +496,7 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
                   type="password"
                   value={modalPass2}
                   onChange={e => setModalPass2(e.target.value)}
+                  autoComplete="new-password"
                   placeholder="Password"
                   className="w-full px-3 py-2 rounded text-sm outline-none"
                   style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
@@ -504,7 +517,7 @@ export default function CriptogramasPage({ onLogout }: CriptogramasPageProps) {
             </div>
 
             <div className="mt-5 flex justify-center">
-              <CyanBtn onClick={saveTransportComponent2} disabled={!modalComp2.trim() || !modalUser2.trim() || !modalPass2.trim()}>
+              <CyanBtn onClick={saveTransportComponent2} disabled={!modalComp2.trim() || !modalUser2.trim() || !modalPass2.trim() || isComp2UserRepeated}>
                 Agregar Componente 2
               </CyanBtn>
             </div>

@@ -26,6 +26,7 @@ const CCA = {
 }
 
 interface NuevaLlavePageProps {
+  username: string
   onLogout: () => void
 }
 
@@ -61,7 +62,7 @@ function generarKcvCombinadoMock(componente1: string, componente2: string) {
   return `${hex.slice(0, 4)} ${hex.slice(4, 8)} ${hex.slice(8, 12)}`
 }
 
-export default function NuevaLlavePage({ onLogout }: NuevaLlavePageProps) {
+export default function NuevaLlavePage({ username, onLogout }: NuevaLlavePageProps) {
   const [nombreBanco, setNombreBanco] = useState('')
   const [tipoLlave, setTipoLlave] = useState('')
   const [componente1, setComponente1] = useState('')
@@ -133,7 +134,7 @@ export default function NuevaLlavePage({ onLogout }: NuevaLlavePageProps) {
         background: `radial-gradient(circle at 10% 10%, rgba(0,176,80,0.1), transparent 40%), linear-gradient(160deg, ${CCA.bgMain} 0%, ${CCA.bgMid} 55%, ${CCA.bgEnd} 100%)`,
       }}
     >
-      <AdminNavbar onLogout={onLogout} />
+      <AdminNavbar user={username} onLogout={onLogout} />
       <ServiceStatusBadge intervaloMs={10_000} />
       <div className="w-full h-1" style={{ background: `linear-gradient(90deg, ${CCA.blue}, ${CCA.green})` }} />
 

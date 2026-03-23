@@ -3,7 +3,7 @@ import type { FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 interface LoginPageProps {
-  onLoginSuccess: () => void
+  onLoginSuccess: (username: string, password: string) => void
 }
 
 const CCA = {
@@ -46,7 +46,7 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
       trimmedPassword === demoCredentials.password
     ) {
       setError('')
-      onLoginSuccess()
+      onLoginSuccess(trimmedUsername, trimmedPassword)
       setTimeout(() => {
         navigate('/criptogramas')
       }, 100)
