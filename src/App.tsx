@@ -10,7 +10,6 @@ type AuthState = {
   isLoggedIn: boolean
   isCodigoValidado: boolean
   username: string
-  password: string
 }
 
 const THEME_STORAGE_KEY = 'cca-theme-mode'
@@ -24,12 +23,12 @@ const getInitialTheme = (): ThemeMode => {
 
 const getInitialAuthState = (): AuthState => {
   if (typeof window === 'undefined') {
-    return { isLoggedIn: false, isCodigoValidado: false, username: '', password: '' }
+    return { isLoggedIn: false, isCodigoValidado: false, username: '' }
   }
 
   const savedAuth = window.localStorage.getItem(AUTH_STORAGE_KEY)
   if (!savedAuth) {
-    return { isLoggedIn: false, isCodigoValidado: false, username: '', password: '' }
+    return { isLoggedIn: false, isCodigoValidado: false, username: '' }
   }
 
   try {
@@ -38,10 +37,9 @@ const getInitialAuthState = (): AuthState => {
       isLoggedIn: Boolean(parsedAuth.isLoggedIn),
       isCodigoValidado: Boolean(parsedAuth.isCodigoValidado),
       username: typeof parsedAuth.username === 'string' ? parsedAuth.username : '',
-      password: typeof parsedAuth.password === 'string' ? parsedAuth.password : '',
     }
   } catch {
-    return { isLoggedIn: false, isCodigoValidado: false, username: '', password: '' }
+    return { isLoggedIn: false, isCodigoValidado: false, username: '' }
   }
 }
 
@@ -50,7 +48,6 @@ function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(initialAuth.isLoggedIn)
   const [isCodigoValidado, setIsCodigoValidado] = useState(initialAuth.isCodigoValidado)
   const [currentUsername, setCurrentUsername] = useState(initialAuth.username)
-  const [currentPassword, setCurrentPassword] = useState(initialAuth.password)
   const [themeMode, setThemeMode] = useState<ThemeMode>(getInitialTheme)
 
   useEffect(() => {
@@ -65,19 +62,16 @@ function App() {
         isLoggedIn,
         isCodigoValidado,
         username: currentUsername,
-        password: currentPassword,
       }),
     )
-  }, [isLoggedIn, isCodigoValidado, currentUsername, currentPassword])
+  }, [isLoggedIn, isCodigoValidado, currentUsername])
 
-  const handleLoginSuccess = (username: string, password: string) => {
+  const handleLoginSuccess = (username: string) => {
     const normalizedUsername = username.trim()
-    const normalizedPassword = password.trim()
 
     setIsLoggedIn(true)
     setIsCodigoValidado(false)
     setCurrentUsername(normalizedUsername)
-    setCurrentPassword(normalizedPassword)
 
     window.localStorage.setItem(
       AUTH_STORAGE_KEY,
@@ -85,7 +79,6 @@ function App() {
         isLoggedIn: true,
         isCodigoValidado: false,
         username: normalizedUsername,
-        password: normalizedPassword,
       }),
     )
   }
@@ -96,7 +89,6 @@ function App() {
     setIsLoggedIn(false)
     setIsCodigoValidado(false)
     setCurrentUsername('')
-    setCurrentPassword('')
   }
 
   const toggleTheme = () => {
@@ -111,7 +103,6 @@ function App() {
         isLoggedIn={isLoggedIn}
         isCodigoValidado={isCodigoValidado}
         currentUsername={currentUsername}
-        currentPassword={currentPassword}
         onLoginSuccess={handleLoginSuccess}
         onBackToLogin={handleBackToLogin}
       />
@@ -126,8 +117,7 @@ interface AppRoutesProps {
   isLoggedIn: boolean
   isCodigoValidado: boolean
   currentUsername: string
-  currentPassword: string
-  onLoginSuccess: (username: string, password: string) => void
+  onLoginSuccess: (username: string) => void
   onBackToLogin: () => void
 }
 
@@ -136,7 +126,6 @@ function AppRoutes({
   onToggleTheme,
   isLoggedIn,
   currentUsername,
-  currentPassword,
   onLoginSuccess,
   onBackToLogin,
 }: AppRoutesProps) {
@@ -212,7 +201,6 @@ function AppRoutes({
             isLoggedIn ? (
               <CriptogramasPage
                 username={currentUsername}
-                password={currentPassword}
                 onLogout={onBackToLogin}
               />
             ) : (
