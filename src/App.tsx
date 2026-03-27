@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import CriptogramasPage from './pages/CriptogramasPage'
-import DemoReactBasicoPage from './pages/DemoReactBasicoPage'
 import LoginPage from './pages/LoginPage'
 import NuevaLlavePage from './pages/NuevaLlavePage'
 
@@ -150,17 +149,6 @@ function AppRoutes({
       )}
 
       <Routes>
-        {/* Antes la ruta raiz evaluaba tambien isCodigoValidado:
-        <Route
-          path="/"
-          element={
-            <Navigate
-              to={isLoggedIn ? (isCodigoValidado ? '/criptogramas' : '/codigo') : '/login'}
-              replace
-            />
-          }
-        />
-        */}
         <Route
           path="/"
           element={
@@ -176,25 +164,11 @@ function AppRoutes({
           element={<LoginPage onLoginSuccess={onLoginSuccess} />}
         />
 
-
-        {/* Si quieren que vuelva a codigo, cambiar /criptogramas por /codigo */}
         <Route
           path="/codigo"
           element={<Navigate to="/criptogramas" replace />}
         />
 
-        {/* Antes /criptogramas exigia login y codigo validado:
-        <Route
-          path="/criptogramas"
-          element={
-            isLoggedIn && isCodigoValidado ? (
-              <CriptogramasPage onLogout={onBackToLogin} />
-            ) : (
-              <Navigate to="/login" replace />
-            )
-          }
-        />
-        */}
         <Route
           path="/criptogramas"
           element={
@@ -209,18 +183,6 @@ function AppRoutes({
           }
         />
 
-        {/* Antes /nuevas-llaves exigia login y codigo validado:
-        <Route
-          path="/nuevas-llaves"
-          element={
-            isLoggedIn && isCodigoValidado ? (
-              <NuevaLlavePage onLogout={onBackToLogin} />
-            ) : (
-              <Navigate to="/login" replace />
-            )
-          }
-        />
-        */}
         <Route
           path="/nuevas-llaves"
           element={
@@ -232,12 +194,6 @@ function AppRoutes({
           }
         />
 
-
-
-         <Route
-          path="/demo-react-basico"
-          element={<DemoReactBasicoPage onLogout={onBackToLogin} />}
-        />
 
 
         <Route path="*" element={<Navigate to="/login" replace />} />
