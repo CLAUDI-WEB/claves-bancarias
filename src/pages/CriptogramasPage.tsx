@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import TransportComponent1Modal from '../components/modals/TransportComponent1Modal'
 import TransportComponent2Modal from '../components/modals/TransportComponent2Modal'
 import AdminNavbar from '../components/AdminNavbar'
@@ -233,7 +233,7 @@ export default function CriptogramasPage({ username, onLogout }: CriptogramasPag
           style={{
             background: CCA.bgCard,
             border: `1px solid ${CCA.cyanBorder}`,
-            boxShadow: CCA.cardShadow,
+            boxShadow: `0 4px 32px 0 rgba(0,87,184,0.13), 0 0 45px 0 rgba(0,87,184,0.10), ${CCA.cardShadow}`,
           }}
         >
           <div
@@ -426,7 +426,7 @@ export default function CriptogramasPage({ username, onLogout }: CriptogramasPag
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
     <h2 className="text-xl font-bold text-center mb-5 pb-3"
-      style={{ color: 'var(--cca-text-primary)', borderBottom: '1px solid var(--cca-input-border)', fontFamily: "'PT Sans', sans-serif", letterSpacing: '0.05em' }}>
+      style={{ color: 'var(--cca-text-primary)', borderBottom: '2px solid var(--cca-input-border)', fontFamily: "'PT Sans', sans-serif", letterSpacing: '0.05em' }}>
       {children}
     </h2>
   )
@@ -435,8 +435,18 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 type BtnVariant = 'default' | 'ghost' | 'green'
 
 function CyanBtn({ children, onClick, disabled = false, variant = 'default' }: { children: React.ReactNode; onClick: () => void; disabled?: boolean; variant?: BtnVariant }) {
+  const [isDark, setIsDark] = useState(document.documentElement.getAttribute('data-theme') === 'dark');
+  // Listen for theme changes
+  React.useEffect(() => {
+    const observer = new MutationObserver(() => {
+      setIsDark(document.documentElement.getAttribute('data-theme') === 'dark');
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => observer.disconnect();
+  }, []);
+
   const styles: Record<BtnVariant, React.CSSProperties> = {
-    default: { background: 'rgba(0,87,184,0.2)', border: '1px solid rgba(0,229,255,0.5)', color: '#2600ff', boxShadow: '0 0 8px rgba(0,87,184,0.3)' },
+    default: { background: 'rgba(0,87,184,0.2)', border: '1px solid rgba(0,229,255,0.5)', color: isDark ? '#fff' : '#000', boxShadow: '0 0 8px rgba(0,87,184,0.3)' },
     ghost:   { background: 'var(--cca-ghost-bg)', border: '1px solid var(--cca-ghost-border)', color: 'var(--cca-ghost-text)' },
     green:   { background: 'rgba(0,176,80,0.15)', border: '1px solid rgba(0,176,80,0.5)', color: '#4dffb0', boxShadow: '0 0 8px rgba(0,176,80,0.2)' },
   }

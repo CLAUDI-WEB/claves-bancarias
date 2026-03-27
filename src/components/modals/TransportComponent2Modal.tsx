@@ -56,8 +56,19 @@ const TransportComponent2Modal: React.FC<TransportComponent2ModalProps> = ({
           </div>
           <div className="col-span-2">
             <label className="mb-1 block text-xs" style={{ color: 'var(--cca-blue)' }}>Componente 2</label>
-            <input type="text" value={componentValue} onChange={e => onComponentValueChange(e.target.value)} placeholder="Componente 2" className="w-full px-3 py-2 rounded text-sm outline-none" style={{ background: 'var(--cca-input-bg)', border: '1px solid var(--cca-input-border)', color: 'var(--cca-input-text)', fontFamily: "'PT Sans', sans-serif" }} />
-            {componentValue.trim() && (
+            <div style={{ position: 'relative' }}>
+              <input
+                type="password"
+                value={componentValue}
+                maxLength={32}
+                onChange={e => onComponentValueChange(e.target.value.slice(0, 32))}
+                placeholder="Componente 2"
+                className="w-full px-3 py-2 rounded text-sm outline-none pr-12"
+                style={{ background: 'var(--cca-input-bg)', border: '1px solid var(--cca-input-border)', color: 'var(--cca-input-text)', fontFamily: "'PT Sans', sans-serif" }}
+              />
+              <span style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', fontSize: '0.85em', color: 'var(--cca-text-muted)' }}>{componentValue.length}/32</span>
+            </div>
+            {componentValue.trim().length === 32 && (
               <div className="mt-2 text-xs" style={{ color: 'var(--cca-cyan)' }}>
                 KCV: {generateKcv(componentValue)}
               </div>

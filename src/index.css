@@ -15,13 +15,13 @@
 	--cca-text-muted: rgba(20, 48, 84, 0.62);
 	--cca-text-primary: #0f2f52;
 	--cca-input-bg: #f8fbff;
-	--cca-input-border: rgba(0, 87, 184, 0.22);
+	--cca-input-border: #0057b8;
 	--cca-input-focus-border: rgba(0, 87, 184, 0.5);
 	--cca-input-text: #13385f;
-	--cca-cyan-border: rgba(0, 87, 184, 0.2);
+	--cca-cyan-border: #0057b8;
 	--cca-dashed-border: rgba(0, 87, 184, 0.25);
 	--cca-option-text: #1f4e81;
-	--cca-card-shadow: 0 0 45px rgba(0, 87, 184, 0.15);
+	--cca-card-shadow: 0 4px 32px 0 rgba(0,87,184,0.13), 0 0 45px 0 rgba(0,87,184,0.10), 0 0 45px rgba(0, 87, 184, 0.15);
 	--cca-soft-cyan-bg: rgba(0, 87, 184, 0.06);
 	--cca-soft-cyan-border: rgba(0, 87, 184, 0.2);
 	--cca-soft-cyan-strong: rgba(0, 87, 184, 0.45);
