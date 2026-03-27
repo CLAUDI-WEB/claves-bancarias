@@ -212,6 +212,10 @@ export default function CriptogramasPage({ username, onLogout }: CriptogramasPag
 
   const saveHsm = () => { setSaved(true); setTimeout(() => setSaved(false), 2200) }
 
+  // Detectar si ya existe cada componente
+  const hasComponent1 = components.some(c => c.label === COMPONENT_1_LABEL);
+  const hasComponent2 = components.some(c => c.label === COMPONENT_2_LABEL);
+
   return (
     <div
       className="min-h-screen flex flex-col"
@@ -324,28 +328,32 @@ export default function CriptogramasPage({ username, onLogout }: CriptogramasPag
               {/* Botones lado a lado */}
               <div className="flex gap-3 mb-3">
                 <div className="flex-1 flex flex-col gap-2">
-                  <CyanBtn onClick={openComp1Modal}>+ Agregar Componente de Transporte 1</CyanBtn>
-                  {components.find(c => c.label === COMPONENT_1_LABEL) && (
+                  <CyanBtn onClick={openComp1Modal}>
+                    {hasComponent1 ? 'Reingresar Componente 1' : '+ Agregar Componente de Transporte 1'}
+                  </CyanBtn>
+                  {hasComponent1 && (
                     <div className="flex items-center gap-2 px-1">
                       <span className="text-xs" style={{ color: CCA.textMuted }}>KCV:</span>
                       <input readOnly value={components.find(c => c.label === COMPONENT_1_LABEL)!.kcv} className="w-28 px-2 py-1 rounded text-xs outline-none"
                         style={{ background: CCA.softCyanBg, border: `1px solid ${CCA.softCyanBorder}`, color: CCA.cyan, fontFamily: "'PT Sans', sans-serif" }} />
-                      <CriptogramaClearButton onClick={() => clearTransportComponent(COMPONENT_1_LABEL)}>
+                      {/* <CriptogramaClearButton onClick={() => clearTransportComponent(COMPONENT_1_LABEL)}>
                         Limpiar
-                      </CriptogramaClearButton>
+                      </CriptogramaClearButton> */}
                     </div>
                   )}
                 </div>
                 <div className="flex-1 flex flex-col gap-2">
-                  <CyanBtn onClick={openComp2Modal}>+ Agregar Componente de Transporte 2</CyanBtn>
-                  {components.find(c => c.label === COMPONENT_2_LABEL) && (
+                  <CyanBtn onClick={openComp2Modal}>
+                    {hasComponent2 ? 'Ingresar Componente 2' : '+ Agregar Componente de Transporte 2'}
+                  </CyanBtn>
+                  {hasComponent2 && (
                     <div className="flex items-center gap-2 px-1">
                       <span className="text-xs" style={{ color: CCA.textMuted }}>KCV:</span>
                       <input readOnly value={components.find(c => c.label === COMPONENT_2_LABEL)!.kcv} className="w-28 px-2 py-1 rounded text-xs outline-none"
                         style={{ background: CCA.softCyanBg, border: `1px solid ${CCA.softCyanBorder}`, color: CCA.cyan, fontFamily: "'PT Sans', sans-serif" }} />
-                      <CriptogramaClearButton onClick={() => clearTransportComponent(COMPONENT_2_LABEL)}>
+                      {/* <CriptogramaClearButton onClick={() => clearTransportComponent(COMPONENT_2_LABEL)}>
                         Limpiar
-                      </CriptogramaClearButton>
+                      </CriptogramaClearButton> */}
                     </div>
                   )}
                 </div>
@@ -407,6 +415,7 @@ export default function CriptogramasPage({ username, onLogout }: CriptogramasPag
               </button>
             </div>
 
+
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="mb-1 block text-xs" style={{ color: CCA.blue }}>Usuario</label>
@@ -443,6 +452,12 @@ export default function CriptogramasPage({ username, onLogout }: CriptogramasPag
                   className="w-full px-3 py-2 rounded text-sm outline-none"
                   style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
                 />
+                {/* Mostrar KCV calculado en tiempo real */}
+                {modalComp1.trim() && (
+                  <div className="mt-2 text-xs" style={{ color: CCA.cyan }}>
+                    KCV: {generateComponentKcvMock(modalComp1)}
+                  </div>
+                )}
               </div>
             </div>
 
@@ -480,6 +495,7 @@ export default function CriptogramasPage({ username, onLogout }: CriptogramasPag
                 ×
               </button>
             </div>
+
 
             <div className="grid grid-cols-2 gap-3">
               <div>
@@ -523,6 +539,12 @@ export default function CriptogramasPage({ username, onLogout }: CriptogramasPag
                   className="w-full px-3 py-2 rounded text-sm outline-none"
                   style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
                 />
+                {/* Mostrar KCV calculado en tiempo real */}
+                {modalComp2.trim() && (
+                  <div className="mt-2 text-xs" style={{ color: CCA.cyan }}>
+                    KCV: {generateComponentKcvMock(modalComp2)}
+                  </div>
+                )}
               </div>
             </div>
 
