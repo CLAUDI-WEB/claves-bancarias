@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react'
+import TransportComponent1Modal from '../components/modals/TransportComponent1Modal'
+import TransportComponent2Modal from '../components/modals/TransportComponent2Modal'
 import AdminNavbar from '../components/AdminNavbar'
 import CriptogramaClearButton from '../components/CriptogramaClearButton'
 import ServiceStatusBadge from '../components/ServiceStatusBadge'
@@ -389,173 +391,34 @@ export default function CriptogramasPage({ username, onLogout }: CriptogramasPag
         </div>
       </div>
 
-      {isComp1ModalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center px-4"
-          style={{ background: CCA.overlayBg }}
-        >
-          <div
-            className="w-full max-w-xl rounded-xl p-6"
-            style={{
-              background: CCA.bgPanel,
-              border: `1px solid ${CCA.cyanBorder}`,
-              boxShadow: '0 0 32px rgba(0,87,184,0.3)',
-            }}
-          >
-            <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-base font-semibold" style={{ color: CCA.blue }}>
-                Ingresar Componente de Transporte 1
-              </h3>
-              <button
-                onClick={() => setIsComp1ModalOpen(false)}
-                className="px-2 text-xl leading-none"
-                style={{ color: CCA.textMuted }}
-              >
-                ×
-              </button>
-            </div>
+      <TransportComponent1Modal
+        isOpen={isComp1ModalOpen}
+        onClose={() => setIsComp1ModalOpen(false)}
+        user={modalUser1}
+        password={modalPass1}
+        onPasswordChange={setModalPass1}
+        componentValue={modalComp1}
+        onComponentValueChange={setModalComp1}
+        disabled={!modalComp1.trim() || !modalPass1.trim()}
+        onSave={saveTransportComponent1}
+        generateKcv={generateComponentKcvMock}
+      />
 
-
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="mb-1 block text-xs" style={{ color: CCA.blue }}>Usuario</label>
-                <input 
-                  type="text"
-                  value={modalUser1}
-                  readOnly
-                  placeholder="Usuario Componente 1"
-                  className="w-full px-3 py-2 rounded text-sm outline-none"
-                  style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
-                />
-              </div>
-
-              <div>
-                <label className="mb-1 block text-xs" style={{ color: CCA.blue }}>Contraseña</label>
-                <input
-                  type="password"
-                  value={modalPass1}
-                  onChange={e => setModalPass1(e.target.value)}
-                  autoComplete="new-password"
-                  placeholder="Password"
-                  className="w-full px-3 py-2 rounded text-sm outline-none"
-                  style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
-                />
-              </div>
-
-              <div className="col-span-2">
-                <label className="mb-1 block text-xs" style={{ color: CCA.blue }}>Componente 1</label>
-                <input
-                  type="text"
-                  value={modalComp1}
-                  onChange={e => setModalComp1(e.target.value)}
-                  placeholder="Componente 1"
-                  className="w-full px-3 py-2 rounded text-sm outline-none"
-                  style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
-                />
-                {/* Mostrar KCV calculado en tiempo real */}
-                {modalComp1.trim() && (
-                  <div className="mt-2 text-xs" style={{ color: CCA.cyan }}>
-                    KCV: {generateComponentKcvMock(modalComp1)}
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <div className="mt-5 flex justify-center">
-              <CyanBtn onClick={saveTransportComponent1} disabled={!modalComp1.trim() || !modalPass1.trim()}>
-                Agregar Componente 1
-              </CyanBtn>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {isComp2ModalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center px-4"
-          style={{ background: CCA.overlayBg }}
-        >
-          <div
-            className="w-full max-w-xl rounded-xl p-6"
-            style={{
-              background: CCA.bgPanel,
-              border: `1px solid ${CCA.cyanBorder}`,
-              boxShadow: '0 0 32px rgba(0,87,184,0.3)',
-            }}
-          >
-            <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-base font-semibold" style={{ color: CCA.blue }}>
-                Ingresar Componente de Transporte 2
-              </h3>
-              <button
-                onClick={() => setIsComp2ModalOpen(false)}
-                className="px-2 text-xl leading-none"
-                style={{ color: CCA.textMuted }}
-              >
-                ×
-              </button>
-            </div>
-
-
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="mb-1 block text-xs" style={{ color: CCA.blue }}>Usuario</label>
-                <input
-                  type="text"
-                  value={modalUser2}
-                  onChange={e => setModalUser2(e.target.value)}
-                  autoComplete="off"
-                  placeholder="Usuario Componente 2"
-                  className="w-full px-3 py-2 rounded text-sm outline-none"
-                  style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
-                />
-                {isComp2UserRepeated && (
-                  <p className="mt-1 text-[11px]" style={{ color: '#ff8a8a' }}>
-                    El usuario del Componente 2 debe ser distinto al del Componente 1.
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label className="mb-1 block text-xs" style={{ color: CCA.blue }}>Contraseña</label>
-                <input
-                  type="password"
-                  value={modalPass2}
-                  onChange={e => setModalPass2(e.target.value)}
-                  autoComplete="new-password"
-                  placeholder="Password"
-                  className="w-full px-3 py-2 rounded text-sm outline-none"
-                  style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
-                />
-              </div>
-
-              <div className="col-span-2">
-                <label className="mb-1 block text-xs" style={{ color: CCA.blue }}>Componente 2</label>
-                <input
-                  type="text"
-                  value={modalComp2}
-                  onChange={e => setModalComp2(e.target.value)}
-                  placeholder="Componente 2"
-                  className="w-full px-3 py-2 rounded text-sm outline-none"
-                  style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
-                />
-                {/* Mostrar KCV calculado en tiempo real */}
-                {modalComp2.trim() && (
-                  <div className="mt-2 text-xs" style={{ color: CCA.cyan }}>
-                    KCV: {generateComponentKcvMock(modalComp2)}
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <div className="mt-5 flex justify-center">
-              <CyanBtn onClick={saveTransportComponent2} disabled={!modalComp2.trim() || !modalUser2.trim() || !modalPass2.trim() || isComp2UserRepeated}>
-                Agregar Componente 2
-              </CyanBtn>
-            </div>
-          </div>
-        </div>
-      )}
+      <TransportComponent2Modal
+        isOpen={isComp2ModalOpen}
+        onClose={() => setIsComp2ModalOpen(false)}
+        user={modalUser2}
+        password={modalPass2}
+        onUserChange={setModalUser2}
+        onPasswordChange={setModalPass2}
+        componentValue={modalComp2}
+        onComponentValueChange={setModalComp2}
+        disabled={!modalComp2.trim() || !modalUser2.trim() || !modalPass2.trim() || isComp2UserRepeated}
+        onSave={saveTransportComponent2}
+        showUserError={isComp2UserRepeated}
+        userErrorText="El usuario del Componente 2 debe ser distinto al del Componente 1."
+        generateKcv={generateComponentKcvMock}
+      />
     </div>
   )
 }
