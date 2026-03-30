@@ -1,5 +1,8 @@
 import React, { useMemo, useState } from 'react'
 import LoadingButton from '../components/LoadingButton'
+import SaveResultDetail from '../components/SaveResultDetail'
+import ValidationAlert from '../components/ValidationAlert'
+import type { SaveResult } from '../components/SaveResultDetail'
 import TransportComponent1Modal from '../components/modals/TransportComponent1Modal'
 import TransportComponent2Modal from '../components/modals/TransportComponent2Modal'
 import AdminNavbar from '../components/AdminNavbar'
@@ -87,6 +90,8 @@ export default function CriptogramasPage({ username, onLogout }: CriptogramasPag
   const [cryptograms, setCryptograms] = useState<Cryptogram[]>([])
   const [components,  setComponents]  = useState<TransportComponent[]>([])
   const [saved,        setSaved]        = useState(false)
+  const [saveResults, setSaveResults] = useState<SaveResult[]>([])
+  const [alert, setAlert] = useState<{ keyName: string; cause: string } | null>(null)
 
   const [isComp1ModalOpen, setIsComp1ModalOpen] = useState(false)// modal 1
   const [modalUser1, setModalUser1] = useState('')
@@ -213,7 +218,57 @@ export default function CriptogramasPage({ username, onLogout }: CriptogramasPag
 
   const reset = () => { setComponents([]) }
 
-  const saveHsm = () => { setSaved(true); setTimeout(() => setSaved(false), 2200) }
+  const saveHsm = () => {
+    // Validar todos los criptogramas
+    for (const c of cryptograms) {
+      if (!c.keyName.trim()) {
+        setAlert({ keyName: c.keyName || '(Sin nombre)', cause: 'El nombre de la llave es obligatorio.' });
+        return;
+      }
+      if (!c.transportCryptogram.trim() || c.transportCryptogram.trim().length !== 32) {
+        setAlert({ keyName: c.keyName || '(Sin nombre)', cause: 'El criptograma de transporte debe tener exactamente 32 caracteres.' });
+        return;
+      }
+      if (!c.bankName.trim()) {
+        setAlert({ keyName: c.keyName || '(Sin nombre)', cause: 'El nombre de banco es obligatorio.' });
+        return;
+      }
+      if (!c.keyType.trim()) {
+        setAlert({ keyName: c.keyName || '(Sin nombre)', cause: 'El tipo de llave es obligatorio.' });
+        return;
+      }
+    }
+    setSaved(true);
+    // Emulate response: if 1 cryptogram, ok; if 2+, error for last, ok for rest
+    let results: SaveResult[] = [];
+    if (cryptograms.length === 1) {
+      results = [{
+        keyName: cryptograms[0].keyName || '(Sin nombre)',
+        status: 'ok',
+        message: 'Guardado correctamente.'
+      }];
+    } else if (cryptograms.length > 1) {
+      results = cryptograms.map((c, i) =>
+        i === cryptograms.length - 1
+          ? {
+              keyName: c.keyName || `(Sin nombre ${i + 1})`,
+              status: 'error',
+              message: 'Error de validación: clave duplicada.'
+            }
+          : {
+              keyName: c.keyName || `(Sin nombre ${i + 1})`,
+              status: 'ok',
+              message: 'Guardado correctamente.'
+            }
+      );
+    } else {
+      results = [];
+    }
+    setSaveResults(results);
+    setTimeout(() => {
+      setSaved(false);
+    }, 2200);
+  }
 
   // Detectar si ya existe cada componente
   const hasComponent1 = components.some(c => c.label === COMPONENT_1_LABEL);
@@ -264,59 +319,71 @@ export default function CriptogramasPage({ username, onLogout }: CriptogramasPag
                       Sin criptogramas agregados
                     </div>
                   )}
-                  {cryptograms.map((c, i) => (
-                    <div key={c.id} className="space-y-2.5 rounded-lg p-3" style={{ border: `1px solid ${CCA.softCyanBorder}` }}>
-                      <div className="flex items-center justify-between gap-2">
-                        <label className="text-xs mb-1 block" style={{ color: CCA.blue }}>criptograma {i + 1}</label>
-                        <CyanBtn onClick={() => removeCryptogram(c.id)} variant="ghost">
-                          Eliminar criptograma
-                        </CyanBtn>
-                      </div>
-                      <input
-                        type="text"
-                        value={c.keyName}
-                        onChange={e => updateCryptogram(c.id, { keyName: e.target.value })}
-                        placeholder="Nombre de la llave"
-                        className="w-full px-3 py-2 rounded text-sm outline-none"
-                        style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
-                      />
-
-                      <div className="flex items-center gap-2">
+                  {cryptograms.map((c, i) => {
+                    const isTransportValid = c.transportCryptogram.trim().length === 32;
+                    const isKeyNameValid = !!c.keyName.trim();
+                    const isBankNameValid = !!c.bankName.trim();
+                    const isKeyTypeValid = !!c.keyType.trim();
+                    const isAllValid = isTransportValid && isKeyNameValid && isBankNameValid && isKeyTypeValid;
+                    return (
+                      <div key={c.id} className="space-y-2.5 rounded-lg p-3" style={{ border: `1px solid ${isAllValid ? CCA.softCyanBorder : '#ffbdbd'}` }}>
+                        <div className="flex items-center justify-between gap-2">
+                          <label className="text-xs mb-1 block" style={{ color: CCA.blue }}>criptograma {i + 1}</label>
+                          <CyanBtn onClick={() => removeCryptogram(c.id)} variant="ghost">
+                            Eliminar criptograma
+                          </CyanBtn>
+                        </div>
                         <input
                           type="text"
-                          value={c.transportCryptogram}
-                          onChange={e => updateCryptogram(c.id, { transportCryptogram: e.target.value })}
-                          placeholder="Criptograma de transporte"
-                          className="flex-1 px-3 py-2 rounded text-sm outline-none"
-                          style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
+                          value={c.keyName}
+                          onChange={e => updateCryptogram(c.id, { keyName: e.target.value })}
+                          placeholder="Nombre de la llave"
+                          className="w-full px-3 py-2 rounded text-sm outline-none"
+                          style={{ background: CCA.inputBg, border: `1px solid ${isKeyNameValid ? CCA.inputBorder : '#e53935'}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
                         />
+                        {!isKeyNameValid && <div className="text-xs text-red-500">Campo obligatorio</div>}
 
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="text"
+                            value={c.transportCryptogram}
+                            maxLength={32}
+                            onChange={e => updateCryptogram(c.id, { transportCryptogram: e.target.value.slice(0, 32) })}
+                            placeholder="Criptograma de transporte (32 caracteres)"
+                            className="flex-1 px-3 py-2 rounded text-sm outline-none"
+                            style={{ background: CCA.inputBg, border: `1px solid ${isTransportValid ? CCA.inputBorder : '#e53935'}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
+                          />
+                          <span className="text-xs" style={{ color: isTransportValid ? CCA.textMuted : '#e53935' }}>{c.transportCryptogram.length}/32</span>
+                        </div>
+                        {!isTransportValid && <div className="text-xs text-red-500">Debe tener exactamente 32 caracteres</div>}
+
+                        <label className="text-xs mb-1 block" style={{ color: CCA.blue }}>Etiquetas criptograma {i + 1}</label>
+                        <input
+                          type="text"
+                          value={c.bankName}
+                          onChange={e => updateCryptogram(c.id, { bankName: e.target.value })}
+                          placeholder="Nombre de banco"
+                          className="w-full px-3 py-2 rounded text-sm outline-none"
+                          style={{ background: CCA.inputBg, border: `1px solid ${isBankNameValid ? CCA.inputBorder : '#e53935'}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
+                        />
+                        {!isBankNameValid && <div className="text-xs text-red-500">Campo obligatorio</div>}
+
+                        <select
+                          value={c.keyType}
+                          onChange={e => updateCryptogram(c.id, { keyType: e.target.value })}
+                          className="w-full px-3 py-2 rounded text-sm outline-none"
+                          style={{ background: CCA.inputBg, border: `1px solid ${isKeyTypeValid ? CCA.inputBorder : '#e53935'}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
+                        >
+                          <option value="" style={{ background: CCA.bgPanel, color: CCA.optionText }}>Selecciona tipo de llave</option>
+                          <option value="TMK" style={{ background: CCA.bgPanel, color: CCA.optionText }}>TMK</option>
+                          <option value="ZMK" style={{ background: CCA.bgPanel, color: CCA.optionText }}>ZMK</option>
+                          <option value="TPK" style={{ background: CCA.bgPanel, color: CCA.optionText }}>TPK</option>
+                          <option value="PVK" style={{ background: CCA.bgPanel, color: CCA.optionText }}>PVK</option>
+                        </select>
+                        {!isKeyTypeValid && <div className="text-xs text-red-500">Campo obligatorio</div>}
                       </div>
-
-                      <label className="text-xs mb-1 block" style={{ color: CCA.blue }}>Etiquetas criptograma {i + 1}</label>
-                      <input
-                        type="text"
-                        value={c.bankName}
-                        onChange={e => updateCryptogram(c.id, { bankName: e.target.value })}
-                        placeholder="Nombre de banco"
-                        className="w-full px-3 py-2 rounded text-sm outline-none"
-                        style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
-                      />
-
-                      <select
-                        value={c.keyType}
-                        onChange={e => updateCryptogram(c.id, { keyType: e.target.value })}
-                        className="w-full px-3 py-2 rounded text-sm outline-none"
-                        style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
-                      >
-                        <option value="" style={{ background: CCA.bgPanel, color: CCA.optionText }}>Selecciona tipo de llave</option>
-                        <option value="TMK" style={{ background: CCA.bgPanel, color: CCA.optionText }}>TMK</option>
-                        <option value="ZMK" style={{ background: CCA.bgPanel, color: CCA.optionText }}>ZMK</option>
-                        <option value="TPK" style={{ background: CCA.bgPanel, color: CCA.optionText }}>TPK</option>
-                        <option value="PVK" style={{ background: CCA.bgPanel, color: CCA.optionText }}>PVK</option>
-                      </select>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
 
                 <div className="flex flex-wrap gap-2">
@@ -373,7 +440,7 @@ export default function CriptogramasPage({ username, onLogout }: CriptogramasPag
             </div>
           </div>
 
-          <div className="px-8 py-6 flex justify-center" style={{ borderTop: `1px solid ${CCA.cyanBorder}`, background: CCA.softCyanBg }}>
+          <div className="px-8 py-6 flex flex-col items-center justify-center" style={{ borderTop: `1px solid ${CCA.cyanBorder}`, background: CCA.softCyanBg }}>
             <LoadingButton
               onClick={saveHsm}
               loading={saved}
@@ -389,6 +456,14 @@ export default function CriptogramasPage({ username, onLogout }: CriptogramasPag
             >
               {saved ? '✓  Guardado exitosamente' : 'Guardar'}
             </LoadingButton>
+            <SaveResultDetail results={saveResults} />
+            {alert && (
+              <ValidationAlert
+                keyName={alert.keyName}
+                cause={alert.cause}
+                onClose={() => setAlert(null)}
+              />
+            )}
           </div>
         </div>
       </div>
