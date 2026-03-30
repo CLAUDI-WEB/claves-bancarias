@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react'
+import LoadingButton from '../components/LoadingButton'
 import TransportComponent1Modal from '../components/modals/TransportComponent1Modal'
 import TransportComponent2Modal from '../components/modals/TransportComponent2Modal'
 import AdminNavbar from '../components/AdminNavbar'
@@ -373,8 +374,9 @@ export default function CriptogramasPage({ username, onLogout }: CriptogramasPag
           </div>
 
           <div className="px-8 py-6 flex justify-center" style={{ borderTop: `1px solid ${CCA.cyanBorder}`, background: CCA.softCyanBg }}>
-            <button
+            <LoadingButton
               onClick={saveHsm}
+              loading={saved}
               className="w-full max-w-md py-4 rounded-xl font-bold text-base tracking-widest transition-all duration-200 active:scale-95"
               style={{
                 background: saved ? `linear-gradient(135deg, ${CCA.greenDark}, ${CCA.green})` : `linear-gradient(135deg, ${CCA.blueDark}, ${CCA.blue})`,
@@ -386,7 +388,7 @@ export default function CriptogramasPage({ username, onLogout }: CriptogramasPag
               }}
             >
               {saved ? '✓  Guardado exitosamente' : 'Guardar'}
-            </button>
+            </LoadingButton>
           </div>
         </div>
       </div>
