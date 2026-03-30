@@ -401,7 +401,7 @@ export default function CriptogramasPage({ username, onLogout }: CriptogramasPag
         onPasswordChange={setModalPass1}
         componentValue={modalComp1}
         onComponentValueChange={setModalComp1}
-        disabled={!modalComp1.trim() || !modalPass1.trim()}
+        disabled={modalComp1.trim().length !== 32 || !modalPass1.trim()}
         onSave={saveTransportComponent1}
         generateKcv={generateComponentKcvMock}
       />
@@ -415,7 +415,7 @@ export default function CriptogramasPage({ username, onLogout }: CriptogramasPag
         onPasswordChange={setModalPass2}
         componentValue={modalComp2}
         onComponentValueChange={setModalComp2}
-        disabled={!modalComp2.trim() || !modalUser2.trim() || !modalPass2.trim() || isComp2UserRepeated}
+        disabled={modalComp2.trim().length !== 32 || !modalUser2.trim() || !modalPass2.trim() || isComp2UserRepeated}
         onSave={saveTransportComponent2}
         showUserError={isComp2UserRepeated}
         userErrorText="El usuario del Componente 2 debe ser distinto al del Componente 1."
