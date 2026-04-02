@@ -36,8 +36,10 @@ const TransportComponent1Modal: React.FC<TransportComponent1ModalProps> = ({
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="mb-1 block text-xs" style={{ color: 'var(--cca-blue)' }}>Usuario</label>
-            <input type="text" value={user} readOnly className="w-full px-3 py-2 rounded text-sm outline-none" style={{ background: 'var(--cca-input-bg)', border: '1px solid var(--cca-input-border)', color: 'var(--cca-input-text)', fontFamily: "'PT Sans', sans-serif" }} />
+            <span className="mb-1 block text-xs" style={{ color: 'var(--cca-blue)' }}>Usuario</span>
+            <label className="flex w-full items-center rounded px-3 py-2 text-sm" style={{ minHeight: '42px', background: 'var(--cca-input-bg)', border: '1px solid var(--cca-input-border)', color: 'var(--cca-input-text)', fontFamily: "'PT Sans', sans-serif" }}>
+              {user}
+            </label>
           </div>
           <div>
             <label className="mb-1 block text-xs" style={{ color: 'var(--cca-blue)' }}>Contraseña</label>
