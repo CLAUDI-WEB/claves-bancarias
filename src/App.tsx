@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import CriptogramasPage from './pages/CriptogramasPage'
 import LoginPage from './pages/LoginPage'
+import CodigoPage from './pages/CodigoPage'
 import NuevaLlavePage from './pages/NuevaLlavePage'
 
 type ThemeMode = 'light' | 'dark'
@@ -11,8 +12,8 @@ type AuthState = {
   username: string
 }
 
-const THEME_STORAGE_KEY = 'cca-theme-mode'
-const AUTH_STORAGE_KEY = 'cca-auth-state'
+const THEME_STORAGE_KEY = 'banco-theme-mode'
+const AUTH_STORAGE_KEY = 'banco-auth-state'
 
 const getInitialTheme = (): ThemeMode => {
   if (typeof window === 'undefined') return 'light'
@@ -71,15 +72,6 @@ function App() {
     setIsLoggedIn(true)
     setIsCodigoValidado(false)
     setCurrentUsername(normalizedUsername)
-
-    window.localStorage.setItem(
-      AUTH_STORAGE_KEY,
-      JSON.stringify({
-        isLoggedIn: true,
-        isCodigoValidado: false,
-        username: normalizedUsername,
-      }),
-    )
   }
 
 
@@ -101,6 +93,7 @@ function App() {
         onToggleTheme={toggleTheme}
         isLoggedIn={isLoggedIn}
         isCodigoValidado={isCodigoValidado}
+        onCodeValidated={() => setIsCodigoValidado(true)}
         currentUsername={currentUsername}
         onLoginSuccess={handleLoginSuccess}
         onBackToLogin={handleBackToLogin}
@@ -115,6 +108,7 @@ interface AppRoutesProps {
   onToggleTheme: () => void
   isLoggedIn: boolean
   isCodigoValidado: boolean
+  onCodeValidated: () => void
   currentUsername: string
   onLoginSuccess: (username: string) => void
   onBackToLogin: () => void
@@ -124,6 +118,8 @@ function AppRoutes({
   themeMode,
   onToggleTheme,
   isLoggedIn,
+  isCodigoValidado,
+  onCodeValidated,
   currentUsername,
   onLoginSuccess,
   onBackToLogin,
@@ -139,9 +135,9 @@ function AppRoutes({
           onClick={onToggleTheme}
           className="fixed right-4 top-16 z-[60] px-3 py-1.5 rounded-md text-xs font-semibold shadow-md"
           style={{
-            background: 'var(--cca-toggle-bg)',
-            color: 'var(--cca-toggle-text)',
-            border: '1px solid var(--cca-toggle-border)',
+            background: 'var(--banco-toggle-bg)',
+            color: 'var(--banco-toggle-text)',
+            border: '1px solid var(--banco-toggle-border)',
           }}
         >
           {themeMode === 'light' ? 'Modo oscuro' : 'Modo blanco'}
@@ -152,10 +148,13 @@ function AppRoutes({
         <Route
           path="/"
           element={
-            <Navigate
-              to={isLoggedIn ? '/criptogramas' : '/login'}
-              replace
-            />
+            !isLoggedIn ? (
+              <Navigate to="/login" replace />
+            ) : !isCodigoValidado ? (
+              <Navigate to="/codigo" replace />
+            ) : (
+              <Navigate to="/criptogramas" replace />
+            )
           }
         />
 
@@ -166,17 +165,9 @@ function AppRoutes({
 
         <Route
           path="/codigo"
-          element={<Navigate to="/criptogramas" replace />}
-        />
-
-        <Route
-          path="/criptogramas"
           element={
             isLoggedIn ? (
-              <CriptogramasPage
-                username={currentUsername}
-                onLogout={onBackToLogin}
-              />
+              <CodigoPage onCodeSuccess={onCodeValidated} onBackToLogin={onBackToLogin} />
             ) : (
               <Navigate to="/login" replace />
             )
@@ -184,12 +175,26 @@ function AppRoutes({
         />
 
         <Route
+          path="/criptogramas"
+          element={
+            isLoggedIn && isCodigoValidado ? (
+              <CriptogramasPage
+                username={currentUsername}
+                onLogout={onBackToLogin}
+              />
+            ) : (
+              <Navigate to={isLoggedIn ? "/codigo" : "/login"} replace />
+            )
+          }
+        />
+
+        <Route
           path="/nuevas-llaves"
           element={
-            isLoggedIn ? (
+            isLoggedIn && isCodigoValidado ? (
               <NuevaLlavePage username={currentUsername} onLogout={onBackToLogin} />
             ) : (
-              <Navigate to="/login" replace />
+              <Navigate to={isLoggedIn ? "/codigo" : "/login"} replace />
             )
           }
         />
