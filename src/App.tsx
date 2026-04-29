@@ -11,8 +11,8 @@ type AuthState = {
   username: string
 }
 
-const THEME_STORAGE_KEY = 'banco-theme-mode'
-const AUTH_STORAGE_KEY = 'banco-auth-state'
+const THEME_STORAGE_KEY = 'cca-theme-mode'
+const AUTH_STORAGE_KEY = 'cca-auth-state'
 
 const getInitialTheme = (): ThemeMode => {
   if (typeof window === 'undefined') return 'light'

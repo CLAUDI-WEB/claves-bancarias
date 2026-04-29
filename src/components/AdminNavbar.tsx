@@ -5,7 +5,7 @@ interface AdminNavbarProps {
   onLogout?: () => void
 }
 
-export default function AdminNavbar({ user = 'icaro@banco.cl', onLogout }: AdminNavbarProps) {
+export default function AdminNavbar({ user = 'icaro@cca.cl', onLogout }: AdminNavbarProps) {
   const navigate = useNavigate()
   const location = useLocation()
 
@@ -28,7 +28,7 @@ export default function AdminNavbar({ user = 'icaro@banco.cl', onLogout }: Admin
           className="text-white font-black text-lg tracking-widest px-2 py-0.5 rounded"
           style={{ fontFamily: "'PT Sans', sans-serif", letterSpacing: '0.2em' }}
         >
-          <span style={{ color: '#00e5ff' }}>Banco</span>
+          <span style={{ color: '#00e5ff' }}>CCA</span>
         </div>
         <div className="hidden sm:block h-5 w-px bg-white/30" />
       </div>

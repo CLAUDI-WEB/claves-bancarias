@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import AdminNavbar from '../components/AdminNavbar'
 import ServiceStatusBadge from '../components/ServiceStatusBadge'
 
-const BANCO = {
+const CCA = {
   blue: '#0057B8',
   blueDark: '#003d8f',
   green: '#00B050',
@@ -131,45 +131,45 @@ export default function NuevaLlavePage({ username, onLogout }: NuevaLlavePagePro
     <div
       className="min-h-screen flex flex-col"
       style={{
-        background: `radial-gradient(circle at 10% 10%, rgba(0,176,80,0.1), transparent 40%), linear-gradient(160deg, ${BANCO.bgMain} 0%, ${BANCO.bgMid} 55%, ${BANCO.bgEnd} 100%)`,
+        background: `radial-gradient(circle at 10% 10%, rgba(0,176,80,0.1), transparent 40%), linear-gradient(160deg, ${CCA.bgMain} 0%, ${CCA.bgMid} 55%, ${CCA.bgEnd} 100%)`,
       }}
     >
       <AdminNavbar user={username} onLogout={onLogout} />
       <ServiceStatusBadge intervaloMs={10_000} />
-      <div className="w-full h-1" style={{ background: `linear-gradient(90deg, ${BANCO.blue}, ${BANCO.green})` }} />
+      <div className="w-full h-1" style={{ background: `linear-gradient(90deg, ${CCA.blue}, ${CCA.green})` }} />
 
       <div className="flex-1 flex items-start justify-center px-6 py-10">
         <div
           className="w-full max-w-3xl rounded-2xl overflow-hidden"
           style={{
-            background: BANCO.bgCard,
-            border: `1px solid ${BANCO.cyanBorder}`,
-            boxShadow: BANCO.cardShadow,
+            background: CCA.bgCard,
+            border: `1px solid ${CCA.cyanBorder}`,
+            boxShadow: CCA.cardShadow,
           }}
         >
           <div
             className="px-6 py-3 flex items-center gap-3"
-            style={{ background: `linear-gradient(90deg, ${BANCO.blueDark}cc, ${BANCO.greenDark}88)` }}
+            style={{ background: `linear-gradient(90deg, ${CCA.blueDark}cc, ${CCA.greenDark}88)` }}
           >
-            <div className="w-2 h-2 rounded-full" style={{ background: BANCO.cyan, boxShadow: `0 0 8px ${BANCO.cyan}` }} />
-            <span className="text-xs font-semibold tracking-widest uppercase" style={{ color: BANCO.cyan }}>
+            <div className="w-2 h-2 rounded-full" style={{ background: CCA.cyan, boxShadow: `0 0 8px ${CCA.cyan}` }} />
+            <span className="text-xs font-semibold tracking-widest uppercase" style={{ color: CCA.cyan }}>
               Administracion de Llaves
             </span>
           </div>
 
-          <div className="p-8" style={{ background: BANCO.bgPanel }}>
+          <div className="p-8" style={{ background: CCA.bgPanel }}>
             <SectionTitle>Agregar Nueva Llave</SectionTitle>
 
             <div className="space-y-4">
               <div>
-                <label className="block text-xs mb-1" style={{ color: BANCO.cyan }}>Etiquetas</label>
+                <label className="block text-xs mb-1" style={{ color: CCA.cyan }}>Etiquetas</label>
                 <input
                   type="text"
                   value={nombreBanco}
                   onChange={e => setNombreBanco(e.target.value)}
                   placeholder="Nombre del banco"
                   className="w-full px-3 py-2 rounded text-sm outline-none"
-                  style={{ background: BANCO.inputBg, border: `1px solid ${BANCO.inputBorder}`, color: BANCO.inputText, fontFamily: "'PT Sans', sans-serif" }}
+                  style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
                 />
               </div>
 
@@ -178,11 +178,11 @@ export default function NuevaLlavePage({ username, onLogout }: NuevaLlavePagePro
                   value={tipoLlave}
                   onChange={e => setTipoLlave(e.target.value)}
                   className="w-full px-3 py-2 rounded text-sm outline-none"
-                  style={{ background: BANCO.inputBg, border: `1px solid ${BANCO.inputBorder}`, color: BANCO.inputText, fontFamily: "'PT Sans', sans-serif" }}
+                  style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
                 >
-                  <option value="" style={{ background: BANCO.bgPanel, color: BANCO.optionText }}>Selecciona tipo de llave</option>
+                  <option value="" style={{ background: CCA.bgPanel, color: CCA.optionText }}>Selecciona tipo de llave</option>
                   {TIPOS_LLAVE.map(tipo => (
-                    <option key={tipo} value={tipo} style={{ background: BANCO.bgPanel, color: BANCO.optionText }}>
+                    <option key={tipo} value={tipo} style={{ background: CCA.bgPanel, color: CCA.optionText }}>
                       {tipo}
                     </option>
                   ))}
@@ -190,7 +190,7 @@ export default function NuevaLlavePage({ username, onLogout }: NuevaLlavePagePro
               </div>
 
               <div>
-                <h3 className="text-sm font-semibold mb-2" style={{ color: BANCO.textPrimary }}>Componentes</h3>
+                <h3 className="text-sm font-semibold mb-2" style={{ color: CCA.textPrimary }}>Componentes</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-2">
                     <input
@@ -199,13 +199,13 @@ export default function NuevaLlavePage({ username, onLogout }: NuevaLlavePagePro
                       onChange={e => setComponente1(e.target.value.toUpperCase())}
                       placeholder="Componente 1"
                       className="w-full px-3 py-2 rounded text-sm outline-none"
-                      style={{ background: BANCO.inputBg, border: `1px solid ${BANCO.inputBorder}`, color: BANCO.inputText, fontFamily: "'PT Sans', sans-serif" }}
+                      style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
                     />
                     <button
                       type="button"
                       onClick={() => setComponente1(generarComponenteAleatorio())}
                       className="w-full px-3 py-1.5 rounded-md text-xs font-semibold"
-                      style={{ background: 'rgba(0,87,184,0.22)', border: `1px solid ${BANCO.cyanBorder}`, color: BANCO.textPrimary }}
+                      style={{ background: 'rgba(0,87,184,0.22)', border: `1px solid ${CCA.cyanBorder}`, color: CCA.textPrimary }}
                     >
                       Agregar Componente 1
                     </button>
@@ -218,13 +218,13 @@ export default function NuevaLlavePage({ username, onLogout }: NuevaLlavePagePro
                       onChange={e => setComponente2(e.target.value.toUpperCase())}
                       placeholder="Componente 2"
                       className="w-full px-3 py-2 rounded text-sm outline-none"
-                      style={{ background: BANCO.inputBg, border: `1px solid ${BANCO.inputBorder}`, color: BANCO.inputText, fontFamily: "'PT Sans', sans-serif" }}
+                      style={{ background: CCA.inputBg, border: `1px solid ${CCA.inputBorder}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
                     />
                     <button
                       type="button"
                       onClick={() => setComponente2(generarComponenteAleatorio())}
                       className="w-full px-3 py-1.5 rounded-md text-xs font-semibold"
-                      style={{ background: 'rgba(0,87,184,0.22)', border: `1px solid ${BANCO.cyanBorder}`, color: BANCO.textPrimary }}
+                      style={{ background: 'rgba(0,87,184,0.22)', border: `1px solid ${CCA.cyanBorder}`, color: CCA.textPrimary }}
                     >
                       Agregar Componente 2
                     </button>
@@ -240,9 +240,9 @@ export default function NuevaLlavePage({ username, onLogout }: NuevaLlavePagePro
               <div
                 className="px-4 py-3 rounded-lg text-sm"
                 style={{
-                  background: BANCO.softCyanBg,
-                  border: `1px solid ${BANCO.softCyanBorder}`,
-                  color: BANCO.textPrimary,
+                  background: CCA.softCyanBg,
+                  border: `1px solid ${CCA.softCyanBorder}`,
+                  color: CCA.textPrimary,
                 }}
               >
                 <strong>KCV combinado:</strong> {mostrarKcv ? (kcvCombinado || '---') : 'Presiona Calcular KCV Combinado'}
@@ -259,8 +259,8 @@ export default function NuevaLlavePage({ username, onLogout }: NuevaLlavePagePro
                 onClick={guardarEnHsm}
                 className="w-full py-3 rounded-xl font-bold text-sm tracking-wider transition-all duration-200 active:scale-95"
                 style={{
-                  background: saved ? `linear-gradient(135deg, ${BANCO.greenDark}, ${BANCO.green})` : `linear-gradient(135deg, ${BANCO.blueDark}, ${BANCO.blue})`,
-                  border: `1px solid ${saved ? BANCO.green : BANCO.blue}`,
+                  background: saved ? `linear-gradient(135deg, ${CCA.greenDark}, ${CCA.green})` : `linear-gradient(135deg, ${CCA.blueDark}, ${CCA.blue})`,
+                  border: `1px solid ${saved ? CCA.green : CCA.blue}`,
                   color: '#ffffff',
                   boxShadow: saved ? '0 0 20px rgba(0,176,80,0.35)' : '0 0 20px rgba(0,87,184,0.35)',
                   fontFamily: "'PT Sans', sans-serif",
@@ -271,13 +271,13 @@ export default function NuevaLlavePage({ username, onLogout }: NuevaLlavePagePro
             </div>
           </div>
 
-          <div className="px-8 py-6" style={{ borderTop: `1px solid ${BANCO.cyanBorder}`, background: BANCO.softCyanBg }}>
-            <h3 className="text-sm font-semibold mb-3" style={{ color: BANCO.textPrimary }}>
+          <div className="px-8 py-6" style={{ borderTop: `1px solid ${CCA.cyanBorder}`, background: CCA.softCyanBg }}>
+            <h3 className="text-sm font-semibold mb-3" style={{ color: CCA.textPrimary }}>
               Ultimas llaves creadas
             </h3>
 
             {llavesGuardadas.length === 0 ? (
-              <p className="text-xs" style={{ color: BANCO.textMuted }}>
+              <p className="text-xs" style={{ color: CCA.textMuted }}>
                 Aun no hay llaves guardadas en esta sesion.
               </p>
             ) : (
@@ -286,7 +286,7 @@ export default function NuevaLlavePage({ username, onLogout }: NuevaLlavePagePro
                   <div
                     key={llave.id}
                     className="grid grid-cols-1 sm:grid-cols-3 gap-2 px-3 py-2 rounded-md text-xs"
-                    style={{ border: `1px solid ${BANCO.cyanBorder}`, background: BANCO.bgCard, color: BANCO.textPrimary }}
+                    style={{ border: `1px solid ${CCA.cyanBorder}`, background: CCA.bgCard, color: CCA.textPrimary }}
                   >
                     <span>Banco: {llave.nombreBanco}</span>
                     <span>Tipo: {llave.tipoLlave}</span>
