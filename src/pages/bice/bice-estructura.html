@@ -1,0 +1,264 @@
+<section class="bice-estructura py-4">
+	<div class="container">
+		<div class="bice-estructura__container">
+			<div class="bice-estructura__decoration" aria-hidden="true">decoración</div>
+
+			<div class="bice-estructura__content">
+				<div class="bice-estructura__left">
+					<div class="bice-estructura__left-content">
+						<div class="box box--breadcrumb">breadcrumb</div>
+						<div class="box box--title">título</div>
+						<div class="box box--description">descripción</div>
+						<div class="box box--button">botón</div>
+						<div class="box box--vector-mobile">vector mobile</div>
+					</div>
+				</div>
+
+				<div class="bice-estructura__right">
+					<div class="bice-estructura__media">
+						<div class="box box--image">imagen</div>
+						<div class="box box--vector">vector</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.bice-estructura {
+		background: #f8fafc;
+	}
+
+	.bice-estructura > .container {
+		margin-left: auto;
+		margin-right: auto;
+	}
+
+	.bice-estructura__container {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		min-height: 375px;
+		max-width: 1536px;
+		margin: 0 auto;
+		padding: 0 24px;
+		border: 2px solid #cbd5e1;
+		background: #ffffff;
+		box-sizing: border-box;
+	}
+
+	.bice-estructura__decoration {
+		position: absolute;
+		left: 0;
+		top: 50%;
+		width: 16px;
+		height: 295px;
+		transform: translateY(-50%);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: #cbd5e1;
+		color: #334155;
+		font-size: 11px;
+		font-weight: 600;
+		text-transform: uppercase;
+		writing-mode: vertical-rl;
+		text-orientation: mixed;
+	}
+
+	.bice-estructura__content {
+		display: flex;
+		align-items: stretch;
+		gap: 32px;
+		width: 100%;
+		max-width: 1216px;
+		min-height: 375px;
+		margin-left: 10px;
+	}
+
+	.bice-estructura__left,
+	.bice-estructura__right {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 375px;
+		border-radius: 8px;
+	}
+
+	.bice-estructura__left {
+		width: 590px;
+		padding-top: 64px;
+		padding-bottom: 64px;
+		align-items: flex-start;
+		justify-content: flex-start;
+		background: #eff6ff;
+	}
+
+	.bice-estructura__right {
+		width: 594px;
+		background: #f5f3ff;
+	}
+
+	.bice-estructura__left-content {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 24px;
+		width: 100%;
+	}
+
+	.bice-estructura__media {
+		position: relative;
+		width: 485px;
+		height: 364px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.box {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		border: 2px dashed currentColor;
+		border-radius: 8px;
+		font-family: Poppins, sans-serif;
+		font-size: 14px;
+		font-weight: 600;
+		text-transform: uppercase;
+	}
+
+	.box--breadcrumb {
+		height: 40px;
+		max-width: 280px;
+		background: #fef3c7;
+		color: #92400e;
+	}
+
+	.box--title {
+		min-height: 72px;
+		background: #dbeafe;
+		color: #1d4ed8;
+	}
+
+	.box--description {
+		min-height: 88px;
+		background: #dcfce7;
+		color: #166534;
+	}
+
+	.box--button {
+		width: fit-content;
+		min-width: 180px;
+		padding: 16px 32px;
+		background: #bfdbfe;
+		color: #1e3a8a;
+	}
+
+	.box--image {
+		width: 100%;
+		height: 100%;
+		border-radius: 0 0 8px 80px;
+		background: #e9d5ff;
+		color: #6b21a8;
+	}
+
+	.box--vector {
+		position: absolute;
+		left: -71px;
+		top: 40px;
+		width: 142px;
+		height: 40px;
+		background: #fde68a;
+		color: #92400e;
+	}
+
+	.box--vector-mobile {
+		display: none;
+		width: 142px;
+		height: 40px;
+		align-self: flex-end;
+		background: #fde68a;
+		color: #92400e;
+	}
+
+	@media (max-width: 991px) {
+		.bice-estructura__content {
+			flex-direction: column;
+			align-items: center;
+			margin-left: 0;
+		}
+
+		.bice-estructura__left,
+		.bice-estructura__right {
+			width: 100%;
+			max-width: 768px;
+			min-height: auto;
+		}
+
+		.bice-estructura__right {
+			order: 1;
+		}
+
+		.bice-estructura__left {
+			order: 2;
+			padding-top: 0;
+			padding-bottom: 0;
+		}
+
+		.bice-estructura__media {
+			width: 100%;
+			height: 360px;
+			max-width: 640px;
+		}
+
+		.box--vector {
+			right: -20px;
+			left: auto;
+			bottom: 28px;
+			top: auto;
+		}
+
+		.bice-estructura__decoration {
+			display: none;
+		}
+	}
+
+	@media (max-width: 767px) {
+		.bice-estructura__container {
+			padding: 0 16px;
+		}
+
+		.bice-estructura__content {
+			padding-top: 16px;
+			padding-bottom: 24px;
+			min-height: auto;
+		}
+
+		.bice-estructura__media {
+			height: auto;
+			max-width: 456px;
+		}
+
+		.box--image {
+			min-height: 240px;
+			border-bottom-right-radius: 104px;
+		}
+
+		.box--vector {
+			display: none;
+		}
+
+		.box--vector-mobile {
+			display: flex;
+		}
+
+		.box--button {
+			width: 100%;
+		}
+	}
+</style>

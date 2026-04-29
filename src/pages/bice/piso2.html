@@ -1,0 +1,152 @@
+{% assign context = vars.contexto | default: 'abono-fondos' %}
+{% assign image_url = vars.image-url | default: 'https://bice.modyocdn.com/uploads/4988eb65-c90b-4fd1-ad26-b1f9306cd268/original/piso2_borrado.svg' %}
+
+<section id="{{context}}" class="abono-fondos-section">
+    <div class="container abono-fondos-container">
+        <div class="abono-fondos-inner row g-0">
+            <div class="col-12 col-lg-auto abono-image-col">
+                <img
+                    src="{{ image_url }}"
+                    alt="Abono en caja"
+                    class="abono-image"
+                >
+            </div>
+
+            <div class="col-12 col-lg abono-content-col">
+                <h2 class="abono-title">La forma mas agil y segura de mover tus fondos</h2>
+
+                <ul class="abono-list list-unstyled mb-0">
+                    <li class="abono-list-item d-flex align-items-start">
+                        <img src="https://bice.modyocdn.com/uploads/56a80dba-dedc-4732-9318-cf03e3b5d1ee/original/Check.svg" alt="check" class="abono-check-icon">
+                        <span>Abona desde los principales bancos de Chile.</span>
+                    </li>
+                    <li class="abono-list-item d-flex align-items-start">
+                        <img src="https://bice.modyocdn.com/uploads/56a80dba-dedc-4732-9318-cf03e3b5d1ee/original/Check.svg" alt="check" class="abono-check-icon">
+                        <span>Tu abono se acredita de inmediato, durante el dia o al dia habil siguiente, segun tu banco de origen.</span>
+                    </li>
+                    <li class="abono-list-item d-flex align-items-start">
+                        <img src="https://bice.modyocdn.com/uploads/56a80dba-dedc-4732-9318-cf03e3b5d1ee/original/Check.svg" alt="check" class="abono-check-icon">
+                        <span>Disenado para quienes gestionan capital de forma recurrente y requieren precision en cada movimiento.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+#{{context}} {
+    background: #ffffff;
+}
+
+#{{context}} .abono-fondos-container {
+    max-width: 1376px;
+    padding: 40px 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#{{context}} .abono-fondos-inner {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 64px;
+}
+
+#{{context}} .abono-image {
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 8px 104px 8px 8px;
+    background: #ffffff;
+    display: block;
+    margin: 0 auto;
+}
+
+@media (min-width: 1535px) {
+    #{{context}} .abono-image {
+        width: 449px;
+        height: 336px;
+    }
+}
+
+@media (min-width: 1200px) and (max-width: 1534px) {
+    #{{context}} .abono-image {
+        width: 448px;
+        height: 336px;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+    #{{context}} .abono-image {
+        width: 444px;
+        height: 332.25px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+    #{{context}} .abono-fondos-inner {
+        flex-direction: column;
+        gap: 32px;
+    }
+    #{{context}} .abono-image {
+        width: 640px;
+        height: 478.93px;
+    }
+}
+
+@media (min-width: 576px) and (max-width: 767px) {
+    #{{context}} .abono-fondos-inner {
+        flex-direction: column;
+        gap: 32px;
+    }
+    #{{context}} .abono-image {
+        width: 456px;
+        height: 341.23px;
+    }
+}
+
+@media (max-width: 575px) {
+    #{{context}} .abono-fondos-inner {
+        flex-direction: column;
+        gap: 32px;
+    }
+    #{{context}} .abono-image {
+        width: 327px;
+        height: 244px;
+    }
+    #{{context}} .abono-fondos-container {
+        padding: 40px 24px;
+    }
+}
+
+#{{context}} .abono-title {
+    font-family: Poppins, sans-serif;
+    font-size: 29px;
+    font-weight: 600;
+    line-height: 150%;
+    color: #333840;
+    margin-bottom: 40px;
+}
+
+#{{context}} .abono-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+#{{context}} .abono-list-item {
+    gap: 12px;
+    color: #58606E;
+    font-family: Poppins, sans-serif;
+    font-size: 16px;
+    line-height: 150%;
+}
+
+#{{context}} .abono-check-icon {
+    width: 20px;
+    height: 20px;
+    margin-top: 4px;
+    flex: 0 0 auto;
+}
+</style>

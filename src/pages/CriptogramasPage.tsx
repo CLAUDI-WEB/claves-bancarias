@@ -8,7 +8,7 @@ import TransportComponent2Modal from '../components/modals/TransportComponent2Mo
 import AdminNavbar from '../components/AdminNavbar'
 import CriptogramaClearButton from '../components/CriptogramaClearButton'
 import ServiceStatusBadge from '../components/ServiceStatusBadge'
-const CCA = {
+const BANCO = {
   blue:       '#0419d1',
   blueDark:   '#003d8f',
   green:      '#00B050',
@@ -277,28 +277,28 @@ export default function CriptogramasPage({ username, onLogout }: CriptogramasPag
   return (
     <div
       className="min-h-screen flex flex-col"
-      style={{ background: `linear-gradient(160deg, ${CCA.bgMain} 0%, ${CCA.bgMid} 60%, ${CCA.bgEnd} 100%)` }}
+      style={{ background: `linear-gradient(160deg, ${BANCO.bgMain} 0%, ${BANCO.bgMid} 60%, ${BANCO.bgEnd} 100%)` }}
     >
       <AdminNavbar user={username} onLogout={onLogout} />
       <ServiceStatusBadge intervaloMs={10_000} />
-      <div className="w-full h-1" style={{ background: `linear-gradient(90deg, ${CCA.blue}, ${CCA.green})` }} />
+      <div className="w-full h-1" style={{ background: `linear-gradient(90deg, ${BANCO.blue}, ${BANCO.green})` }} />
 
       <div className="flex-1 flex items-start justify-center px-6 py-10">
         <div
           className="relative w-full max-w-[980px] rounded-2xl overflow-hidden"
           style={{
-            background: CCA.bgCard,
-            border: `1px solid ${CCA.cyanBorder}`,
-            boxShadow: `0 4px 32px 0 rgba(0,87,184,0.13), 0 0 45px 0 rgba(0,87,184,0.10), ${CCA.cardShadow}`,
+            background: BANCO.bgCard,
+            border: `1px solid ${BANCO.cyanBorder}`,
+            boxShadow: `0 4px 32px 0 rgba(0,87,184,0.13), 0 0 45px 0 rgba(0,87,184,0.10), ${BANCO.cardShadow}`,
           }}
         >
           <div
             className="px-6 py-3 flex items-center justify-between gap-3"
-            style={{ background: `linear-gradient(90deg, ${CCA.blueDark}cc, ${CCA.greenDark}88)` }}
+            style={{ background: `linear-gradient(90deg, ${BANCO.blueDark}cc, ${BANCO.greenDark}88)` }}
           >
             <div className="flex items-center gap-3">
-              <div className="w-2 h-2 rounded-full" style={{ background: CCA.cyan, boxShadow: `0 0 8px ${CCA.cyan}` }} />
-              <span className="text-xs font-semibold tracking-widest uppercase" style={{ color: CCA.cyan }}>
+              <div className="w-2 h-2 rounded-full" style={{ background: BANCO.cyan, boxShadow: `0 0 8px ${BANCO.cyan}` }} />
+              <span className="text-xs font-semibold tracking-widest uppercase" style={{ color: BANCO.cyan }}>
                 Módulo de Seguridad · HSM
               </span>
             </div>
@@ -310,12 +310,12 @@ export default function CriptogramasPage({ username, onLogout }: CriptogramasPag
             {combinedKcv && (
               <div
                 className="order-2 p-8"
-                style={{ borderTop: `1px solid ${CCA.cyanBorder}` }}
+                style={{ borderTop: `1px solid ${BANCO.cyanBorder}` }}
               >
                 <SectionTitle>Criptogramas</SectionTitle>
                 <div className="space-y-5 mb-6">
                   {cryptograms.length === 0 && (
-                    <div className="text-center py-8 rounded-lg text-sm" style={{ color: CCA.textMuted, border: `1px dashed ${CCA.dashedBorder}` }}>
+                    <div className="text-center py-8 rounded-lg text-sm" style={{ color: BANCO.textMuted, border: `1px dashed ${BANCO.dashedBorder}` }}>
                       Sin criptogramas agregados
                     </div>
                   )}
@@ -326,9 +326,9 @@ export default function CriptogramasPage({ username, onLogout }: CriptogramasPag
                     const isKeyTypeValid = !!c.keyType.trim();
                     const isAllValid = isTransportValid && isKeyNameValid && isBankNameValid && isKeyTypeValid;
                     return (
-                      <div key={c.id} className="space-y-2.5 rounded-lg p-3" style={{ border: `1px solid ${isAllValid ? CCA.softCyanBorder : '#ffbdbd'}` }}>
+                      <div key={c.id} className="space-y-2.5 rounded-lg p-3" style={{ border: `1px solid ${isAllValid ? BANCO.softCyanBorder : '#ffbdbd'}` }}>
                         <div className="flex items-center justify-between gap-2">
-                          <label className="text-xs mb-1 block" style={{ color: CCA.blue }}>criptograma {i + 1}</label>
+                          <label className="text-xs mb-1 block" style={{ color: BANCO.blue }}>criptograma {i + 1}</label>
                           <CyanBtn onClick={() => removeCryptogram(c.id)} variant="ghost">
                             Eliminar criptograma
                           </CyanBtn>
@@ -339,7 +339,7 @@ export default function CriptogramasPage({ username, onLogout }: CriptogramasPag
                           onChange={e => updateCryptogram(c.id, { keyName: e.target.value })}
                           placeholder="Nombre de la llave"
                           className="w-full px-3 py-2 rounded text-sm outline-none"
-                          style={{ background: CCA.inputBg, border: `1px solid ${isKeyNameValid ? CCA.inputBorder : '#e53935'}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
+                          style={{ background: BANCO.inputBg, border: `1px solid ${isKeyNameValid ? BANCO.inputBorder : '#e53935'}`, color: BANCO.inputText, fontFamily: "'PT Sans', sans-serif" }}
                         />
                         {!isKeyNameValid && <div className="text-xs text-red-500">Campo obligatorio</div>}
 
@@ -351,20 +351,20 @@ export default function CriptogramasPage({ username, onLogout }: CriptogramasPag
                             onChange={e => updateCryptogram(c.id, { transportCryptogram: e.target.value.slice(0, 32) })}
                             placeholder="Criptograma de transporte (32 caracteres)"
                             className="flex-1 px-3 py-2 rounded text-sm outline-none"
-                            style={{ background: CCA.inputBg, border: `1px solid ${isTransportValid ? CCA.inputBorder : '#e53935'}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
+                            style={{ background: BANCO.inputBg, border: `1px solid ${isTransportValid ? BANCO.inputBorder : '#e53935'}`, color: BANCO.inputText, fontFamily: "'PT Sans', sans-serif" }}
                           />
-                          <span className="text-xs" style={{ color: isTransportValid ? CCA.textMuted : '#e53935' }}>{c.transportCryptogram.length}/32</span>
+                          <span className="text-xs" style={{ color: isTransportValid ? BANCO.textMuted : '#e53935' }}>{c.transportCryptogram.length}/32</span>
                         </div>
                         {!isTransportValid && <div className="text-xs text-red-500">Debe tener exactamente 32 caracteres</div>}
 
-                        <label className="text-xs mb-1 block" style={{ color: CCA.blue }}>Etiquetas criptograma {i + 1}</label>
+                        <label className="text-xs mb-1 block" style={{ color: BANCO.blue }}>Etiquetas criptograma {i + 1}</label>
                         <input
                           type="text"
                           value={c.bankName}
                           onChange={e => updateCryptogram(c.id, { bankName: e.target.value })}
                           placeholder="Nombre de banco"
                           className="w-full px-3 py-2 rounded text-sm outline-none"
-                          style={{ background: CCA.inputBg, border: `1px solid ${isBankNameValid ? CCA.inputBorder : '#e53935'}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
+                          style={{ background: BANCO.inputBg, border: `1px solid ${isBankNameValid ? BANCO.inputBorder : '#e53935'}`, color: BANCO.inputText, fontFamily: "'PT Sans', sans-serif" }}
                         />
                         {!isBankNameValid && <div className="text-xs text-red-500">Campo obligatorio</div>}
 
@@ -372,13 +372,13 @@ export default function CriptogramasPage({ username, onLogout }: CriptogramasPag
                           value={c.keyType}
                           onChange={e => updateCryptogram(c.id, { keyType: e.target.value })}
                           className="w-full px-3 py-2 rounded text-sm outline-none"
-                          style={{ background: CCA.inputBg, border: `1px solid ${isKeyTypeValid ? CCA.inputBorder : '#e53935'}`, color: CCA.inputText, fontFamily: "'PT Sans', sans-serif" }}
+                          style={{ background: BANCO.inputBg, border: `1px solid ${isKeyTypeValid ? BANCO.inputBorder : '#e53935'}`, color: BANCO.inputText, fontFamily: "'PT Sans', sans-serif" }}
                         >
-                          <option value="" style={{ background: CCA.bgPanel, color: CCA.optionText }}>Selecciona tipo de llave</option>
-                          <option value="TMK" style={{ background: CCA.bgPanel, color: CCA.optionText }}>TMK</option>
-                          <option value="ZMK" style={{ background: CCA.bgPanel, color: CCA.optionText }}>ZMK</option>
-                          <option value="TPK" style={{ background: CCA.bgPanel, color: CCA.optionText }}>TPK</option>
-                          <option value="PVK" style={{ background: CCA.bgPanel, color: CCA.optionText }}>PVK</option>
+                          <option value="" style={{ background: BANCO.bgPanel, color: BANCO.optionText }}>Selecciona tipo de llave</option>
+                          <option value="TMK" style={{ background: BANCO.bgPanel, color: BANCO.optionText }}>TMK</option>
+                          <option value="ZMK" style={{ background: BANCO.bgPanel, color: BANCO.optionText }}>ZMK</option>
+                          <option value="TPK" style={{ background: BANCO.bgPanel, color: BANCO.optionText }}>TPK</option>
+                          <option value="PVK" style={{ background: BANCO.bgPanel, color: BANCO.optionText }}>PVK</option>
                         </select>
                         {!isKeyTypeValid && <div className="text-xs text-red-500">Campo obligatorio</div>}
                       </div>
@@ -403,9 +403,9 @@ export default function CriptogramasPage({ username, onLogout }: CriptogramasPag
                   </CyanBtn>
                   {hasComponent1 && (
                     <div className="flex items-center gap-2 px-1">
-                      <span className="text-xs" style={{ color: CCA.textMuted }}>KCV:</span>
+                      <span className="text-xs" style={{ color: BANCO.textMuted }}>KCV:</span>
                       <input readOnly value={components.find(c => c.label === COMPONENT_1_LABEL)!.kcv} className="w-28 px-2 py-1 rounded text-xs outline-none"
-                        style={{ background: CCA.softCyanBg, border: `1px solid ${CCA.softCyanBorder}`, color: CCA.cyan, fontFamily: "'PT Sans', sans-serif" }} />
+                        style={{ background: BANCO.softCyanBg, border: `1px solid ${BANCO.softCyanBorder}`, color: BANCO.cyan, fontFamily: "'PT Sans', sans-serif" }} />
                       {/* <CriptogramaClearButton onClick={() => clearTransportComponent(COMPONENT_1_LABEL)}>
                         Limpiar
                       </CriptogramaClearButton> */}
@@ -418,9 +418,9 @@ export default function CriptogramasPage({ username, onLogout }: CriptogramasPag
                   </CyanBtn>
                   {hasComponent2 && (
                     <div className="flex items-center gap-2 px-1">
-                      <span className="text-xs" style={{ color: CCA.textMuted }}>KCV:</span>
+                      <span className="text-xs" style={{ color: BANCO.textMuted }}>KCV:</span>
                       <input readOnly value={components.find(c => c.label === COMPONENT_2_LABEL)!.kcv} className="w-28 px-2 py-1 rounded text-xs outline-none"
-                        style={{ background: CCA.softCyanBg, border: `1px solid ${CCA.softCyanBorder}`, color: CCA.cyan, fontFamily: "'PT Sans', sans-serif" }} />
+                        style={{ background: BANCO.softCyanBg, border: `1px solid ${BANCO.softCyanBorder}`, color: BANCO.cyan, fontFamily: "'PT Sans', sans-serif" }} />
                       {/* <CriptogramaClearButton onClick={() => clearTransportComponent(COMPONENT_2_LABEL)}>
                         Limpiar
                       </CriptogramaClearButton> */}
@@ -431,7 +431,7 @@ export default function CriptogramasPage({ username, onLogout }: CriptogramasPag
               {combinedKcv && (
                 <div className="mt-3 flex items-center gap-3 px-4 py-2.5 rounded-lg"
                   style={{ background: 'rgba(0,176,80,0.1)', border: '1px solid rgba(0,176,80,0.3)' }}>
-                  <span className="text-xs" style={{ color: CCA.green }}>KCV combinado</span>
+                  <span className="text-xs" style={{ color: BANCO.green }}>KCV combinado</span>
                   <span className="font-bold tracking-widest" style={{ color: '#4dffb0', fontFamily: "'PT Sans', sans-serif", fontSize: '0.85rem' }}>
                     {combinedKcv}
                   </span>
@@ -440,14 +440,14 @@ export default function CriptogramasPage({ username, onLogout }: CriptogramasPag
             </div>
           </div>
 
-          <div className="px-8 py-6 flex flex-col items-center justify-center" style={{ borderTop: `1px solid ${CCA.cyanBorder}`, background: CCA.softCyanBg }}>
+          <div className="px-8 py-6 flex flex-col items-center justify-center" style={{ borderTop: `1px solid ${BANCO.cyanBorder}`, background: BANCO.softCyanBg }}>
             <LoadingButton
               onClick={saveHsm}
               loading={saved}
               className="w-full max-w-md py-4 rounded-xl font-bold text-base tracking-widest transition-all duration-200 active:scale-95"
               style={{
-                background: saved ? `linear-gradient(135deg, ${CCA.greenDark}, ${CCA.green})` : `linear-gradient(135deg, ${CCA.blueDark}, ${CCA.blue})`,
-                border: `1px solid ${saved ? CCA.green : CCA.blue}`,
+                background: saved ? `linear-gradient(135deg, ${BANCO.greenDark}, ${BANCO.green})` : `linear-gradient(135deg, ${BANCO.blueDark}, ${BANCO.blue})`,
+                border: `1px solid ${saved ? BANCO.green : BANCO.blue}`,
                 color: '#ffffff',
                 boxShadow: saved ? `0 0 24px rgba(0,176,80,0.4)` : `0 0 24px rgba(0,87,184,0.5)`,
                 fontFamily: "'PT Sans', sans-serif",

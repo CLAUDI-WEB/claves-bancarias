@@ -1,0 +1,221 @@
+{% assign context = vars.contexto %}
+{% assign type = vars.tipo %}
+{% assign slug = vars.slug %}
+{% assign entry = spaces['bice-inversiones'].types['abono-caja-banner'].entries | first %}
+{% assign home_breadcrumb = vars.home-breadcrumb | default: page.parent.name | default: 'Inversiones' %}
+{% assign second_breadcrumb = vars.second-breadcrumb | default: page.name | default: 'Sales & Distribution' %}
+{% assign active_breadcrumb = 'Abono en Caja' %}
+{% assign show_secnd_bc_item = vars.show-second-bc-item %}
+
+{% if entry %}
+<section class="w-100 position-relative p-0" id="{{context}}">
+    <span class="page-header__rectangle"></span>
+    <img data-src="https://bice.modyocdn.com/uploads/22863075-26a8-4378-a62b-e1ed6db84842/original/dots-investments.svg" alt="decoracion" class="page-header__dots lazyload">
+
+    <div class="container position-relative">
+        <div class="page-header">
+            <div class="page-header__content">
+            {% snippet "comp_breadcrumb" show_mid_bc: true, first_item_name: home_breadcrumb, second_item_name: second_breadcrumb, active_item_name: active_breadcrumb %}
+            <h1 class="title">
+                {{ entry.fields['titulo'] | default: entry.fields['Titulo'] }}
+            </h1>
+            <div class="subtitle">
+                {{ entry.fields['contenido'] | strip_html | default: entry.fields['Bajada'] | strip_html }}
+            </div>
+            <button 
+                 id="boton-accion-principal-abono" 
+    href="https://portalpersonas.bice.cl/cuenta-caja/payment"
+    class="btn">
+                Iniciar abono
+            </button>
+            </div>
+            <div class="page-header__media">
+                <img src="{{ entry.fields['imagen'].url }}" alt="{{ active_breadcrumb }} BICE" class="page-header__image lazyload" width="485" height="364">
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<style>
+{% assign context = vars.contexto %}
+
+#{{context}} {
+    background: #ffffff;
+}
+
+#{{context}} .container {
+    max-width: 1216px;
+    width: 100%;
+    padding-left: 32px;
+    padding-right: 32px;
+}
+
+#{{context}} .page-header {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 32px;
+    align-self: stretch;
+    flex-wrap: nowrap;
+}
+
+#{{context}} .page-header__content {
+    display: flex;
+    width: 594px;
+    max-width: 100%;
+    min-height: 375px;
+    padding: 64px 0;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 24px;
+    flex: 0 0 594px;
+}
+
+#{{context}} .page-header__media {
+    width: 590px;
+    max-width: 100%;
+    min-height: 247px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex: 1 1 590px;
+    align-self: stretch;
+    gap: 24px;
+}
+
+#{{context}} .page-header__content .breadcrumb {
+    width: 100%;
+    justify-content: flex-start;
+    margin-bottom: 0;
+}
+
+#{{context}} .page-header__image {
+    width: 485px;
+    height: 364px;
+    aspect-ratio: 481 / 361;
+    object-fit: cover;
+    border-radius: 0 0 0 104px;
+    flex-shrink: 0;
+}
+}
+
+#{{context}}  .subtitle  {
+    font-family: 'Poppins', sans-serif ;
+    font-weight: 400 ;
+    font-style: normal ;
+    font-size: 18px ;
+    line-height: 150% ;
+    letter-spacing: 0px ;
+    text-transform: none ;
+    margin-bottom: 0;
+}
+
+#boton-accion-principal-abono {
+    height: 56px;
+    padding: 0 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 8px;
+    background: #0071CE;
+    color: #FFFFFF;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+@media (min-width: 576px) and (max-width: 767px) {
+    #boton-accion-principal-abono {
+        width: 100%;
+        max-width: 451px;
+        padding: 16px 32px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+    #boton-accion-principal-abono {
+        width: 100%;
+        max-width: 651px;
+        padding: 16px 32px;
+    }
+}
+
+#breadcrumb-navegacion-abono .breadcrumb-item + .breadcrumb-item::before {
+    content: ">"; 
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    color: #666;
+    padding: 0 8px;
+}
+#link-breadcrumb-inversiones { 
+	color: #666; text-decoration: none; 
+}
+#item-breadcrumb-actual { 
+	color: #0071CE; font-weight: 600; 
+}
+
+@media (max-width: 992px) {
+    #{{context}} .container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    #{{context}} .page-header {
+        flex-direction: column;
+        gap: 24px;
+        align-items: stretch;
+    }
+
+    #{{context}} .page-header__content {
+        width: 100%;
+        min-height: auto;
+        padding: 0;
+        gap: 16px;
+    }
+
+    #{{context}} .page-header__media {
+        width: 100%;
+        min-height: auto;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    #{{context}} .page-header__content .breadcrumb {
+        justify-content: flex-start;
+    }
+
+    #{{context}} .page-header__image {
+        width: 100%;
+        height: auto;
+        max-width: 651px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+	#{{context}} .page-header__rectangle { 
+		height: 305px!important; 
+	}
+}
+
+@media (min-width: 992px) {
+	#{{context}} .page-header__rectangle { 
+		height: 329px!important; 
+		transform: translateY(20px)!important; 
+	}
+	#{{context}} .page-header__image { 
+        width: 485px!important;
+        height: 364px!important;
+        min-width: 485px!important;
+        max-width: 485px!important;
+        min-height: 364px!important;
+        max-height: 364px!important;
+	}
+	#{{context}} .page-header__dots { 
+		z-index:9999; 
+	}
+}
+</style>

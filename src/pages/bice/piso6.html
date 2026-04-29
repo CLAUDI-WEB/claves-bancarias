@@ -1,0 +1,116 @@
+{% assign entry = spaces['bice-inversiones'].types['ingreso-fondos-abono'].entries | where: "slug", "iniciar-ingreso-abonos" | first %}
+
+{% if entry %}
+<div class="bice-page-container">
+  <section class="bice-hero-section">
+    <div class="bice-hero-left-content">
+      <h1 class="bice-hero-title">{{ entry.fields['titulo'] }}</h1>
+      
+      <div class="bice-hero-subtitle">
+        {{ entry.fields['subtitulo'] }}
+      </div>
+
+      {% if entry.fields['url boton'] != blank %}
+      <div class="bice-hero-actions">
+				<a onclick="window.location.href='https://portalpersonas.bice.cl/cuenta-caja/payment'" class="bice-btn-primary">
+          Iniciar Abono ahora
+        </a>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+</div>
+{% endif %}
+<style>
+.bice-page-container {
+    width: 100%;
+    background-color: #FFFFFF;
+    display: flex;
+    justify-content: flex-start; 
+    padding: 60px 0;
+  }
+
+.bice-hero-section {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto; 
+    padding: 0 24px; 
+    box-sizing: border-box;
+  }
+
+.bice-hero-left-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+  }
+
+.bice-hero-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 40px;
+    color: #333333;
+    margin: 0;
+    text-align: center;
+  }
+
+.bice-hero-subtitle {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 28px;
+    color: #666666;
+    margin: 0;
+    text-align: center;
+  }
+
+.bice-hero-subtitle p { margin: 0; }
+
+.bice-hero-actions {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 16px;
+  }
+
+.bice-btn-primary {
+    display: flex;
+    height: 56px;
+    min-height: 40px;
+    padding: 16px 32px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border-radius: 8px;
+    background: var(--Primary-Blue-50, #1976D2);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 32px;
+    color: #FFFFFF !important;
+    text-decoration: none !important;
+    transition: background 0.3s ease;
+    box-sizing: border-box;
+    width: fit-content;
+  }
+
+.bice-btn-primary:hover {
+    background-color: #325da1;
+  }
+
+  @media (max-width: 768px) {
+    .bice-hero-section {
+      padding: 0 20px;
+    }
+    .bice-hero-title {
+      font-size: 24px;
+      line-height: 32px;
+    }
+      .bice-btn-primary {
+      width: auto; 
+      max-width: 100%;
+    }
+  }
+</style>
